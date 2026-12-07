@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T23:40:23.387Z",
+  "checked_at": "2026-12-07T23:33:18.610Z",
   "results": [
     {
       "status": "ok",
@@ -42,7 +42,7 @@
       "name": "Gemini API (free tier)"
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Google Play service account"
     }
   ]
