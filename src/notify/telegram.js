@@ -9,17 +9,21 @@ export async function notify(text) {
     log.warn('[notify] Telegram not configured:', text);
     return false;
   }
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text: `🤖 AppGrowth Bot\n${text}`.slice(0, 4000), disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!res.ok) log.warn('[notify] Telegram error', res.status);
-    return res.ok;
-  } catch (e) {
-    log.warn('[notify] failed:', e.message);
-    return false;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ chat_id: chat, text: `🤖 AppGrowth Bot\n${text}`.slice(0, 4000), link_preview_options: { is_disabled: true } }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.ok) return true;
+      log.warn('[notify] Telegram error', res.status, (await res.text()).slice(0, 200));
+      if (res.status < 500) return false;
+    } catch (e) {
+      log.warn(`[notify] attempt ${attempt} failed:`, e.message, e.cause?.code || e.cause?.message || '');
+    }
+    await new Promise((r) => setTimeout(r, attempt * 3000));
   }
+  return false;
 }
