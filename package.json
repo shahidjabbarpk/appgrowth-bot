@@ -4,13 +4,23 @@
   "private": true,
   "description": "Free automatic social posting + ASO for our Android apps (official APIs only)",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "check": "node src/check.js",
     "check:config": "node src/check.js --config-only",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "generate": "node src/generate.js",
+    "cleanup:images": "node src/cleanup-images.js"
   },
   "dependencies": {
+    "playwright": "^1.65.2",
     "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource/noto-sans": "^5.3.1"
   }
 }

@@ -1,0 +1,106 @@
+name: generate-content
+
+# Sunday 08:00 Riyadh (05:00 UTC) makes next week's posts.
+# Mon/Tue same time = automatic retry if Sunday failed (e.g. Gemini quota); skipped when the batch already exists.
+on:
+  schedule:
+    - cron: '0 5 * * 0,1,2'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Only this app id (empty = all live apps)'
+        required: false
+      week:
+        description: 'Week start Monday YYYY-MM-DD (empty = next Monday)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: generate-content
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Week + mode
+        id: meta
+        run: |
+          WEEK_START="${{ inputs.week }}"
+          [ -z "$WEEK_START" ] && WEEK_START=$(node -e "import('./src/lib/time.js').then(m=>console.log(m.nextMonday()))")
+          WEEK=$(node -e "import('./src/lib/time.js').then(m=>console.log(m.isoWeek('$WEEK_START')))")
+          MODE=$(node -e "import('./src/lib/config.js').then(m=>console.log(m.loadSettings().approval_mode))")
+          BRANCH="content/$WEEK${{ inputs.app && format('-{0}', inputs.app) || '' }}"
+          echo "week_start=$WEEK_START" >> "$GITHUB_OUTPUT"
+          echo "week=$WEEK" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "pr" ] && git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "Approval branch $BRANCH already exists — nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Chromium for images
+        if: steps.meta.outputs.skip != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate posts + images
+        if: steps.meta.outputs.skip != 'true'
+        env:
+          PREVIEW_REF: ${{ steps.meta.outputs.branch }}
+        run: |
+          ARGS="--week ${{ steps.meta.outputs.week_start }} --preview /tmp/preview.md"
+          [ -n "${{ inputs.app }}" ] && ARGS="$ARGS --app ${{ inputs.app }}"
+          node src/generate.js $ARGS
+          node src/cleanup-images.js
+
+      - name: Open approval Pull Request
+        if: steps.meta.outputs.skip != 'true' && steps.meta.outputs.mode == 'pr'
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content
+          if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
+          git checkout -b "${{ steps.meta.outputs.branch }}"
+          git commit -m "Posts for ${{ steps.meta.outputs.week }}"
+          git push origin "${{ steps.meta.outputs.branch }}"
+          # Needs repo setting: Actions > General > "Allow GitHub Actions to create and approve pull requests".
+          # Without it we send a one-click "Create pull request" link instead.
+          if PR_URL=$(gh pr create --base main --head "${{ steps.meta.outputs.branch }}" \
+            --title "Posts ${{ steps.meta.outputs.week }}${{ inputs.app && format(' ({0})', inputs.app) || '' }}" \
+            --body-file /tmp/preview.md); then
+            MSG="📝 Agle hafte ki posts tayyar hain. Dekh kar Merge karein (merge = approve):\n$PR_URL"
+          else
+            PR_URL="https://github.com/${{ github.repository }}/compare/main...${{ steps.meta.outputs.branch }}?expand=1"
+            MSG="📝 Agle hafte ki posts tayyar hain. Ye link khol kar 'Create pull request' dabayen, phir dekh kar Merge karein:\n$PR_URL"
+          fi
+          echo "$PR_URL"
+          MSG="$MSG" node -e "import('./src/notify/telegram.js').then(m=>m.notify(process.env.MSG.replace(/\\\\n/g,'\n')))"
+
+      - name: Commit straight to queue (auto mode)
+        if: steps.meta.outputs.skip != 'true' && steps.meta.outputs.mode == 'auto'
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content
+          git diff --cached --quiet && exit 0
+          git commit -m "Posts for ${{ steps.meta.outputs.week }} [skip ci]"
+          git push
