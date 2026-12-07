@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T23:14:18.135Z",
+  "checked_at": "2026-12-07T23:33:18.610Z",
   "results": [
     {
       "status": "ok",
@@ -8,6 +8,42 @@
     {
       "status": "ok",
       "name": "Mode"
+    },
+    {
+      "status": "ok",
+      "name": "Telegram bot"
+    },
+    {
+      "status": "ok",
+      "name": "Telegram private chat (notifications)"
+    },
+    {
+      "status": "ok",
+      "name": "Telegram channel (bot is admin)"
+    },
+    {
+      "status": "fail",
+      "name": "Facebook Page token"
+    },
+    {
+      "status": "fail",
+      "name": "Instagram Business account"
+    },
+    {
+      "status": "fail",
+      "name": "Threads token"
+    },
+    {
+      "status": "skip",
+      "name": "LinkedIn token (optional)"
+    },
+    {
+      "status": "ok",
+      "name": "Gemini API (free tier)"
+    },
+    {
+      "status": "fail",
+      "name": "Google Play service account"
     }
   ]
 }
