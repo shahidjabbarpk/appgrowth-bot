@@ -2,14 +2,11 @@
 
 1. **Folder:** `E:\Projects\appgrowth-bot` (C: drive use nahi karni). GitHub repo naam `appgrowth-bot`, **public** (Actions free + Instagram ko public image URL chahiye). Repo mein sirf code, post text, images — koi secret nahi.
 2. **Node version:** spec mein Node 20 tha, magar Node 20 April 2026 mein end-of-life ho chuka. Workflows **Node 22 LTS** pe chalte hain. Code plain JavaScript (ES modules); sirf aik dependency (`yaml`). Google/Meta/Telegram ke liye `fetch` — koi bari SDK nahi.
-3. **Apps list:** sari apps `config/apps.yaml` mein hain, package names project files (`app.json` / `build.gradle`) se padh kar.
-   - **live:** sirf `pakjob` (PakJobs Daily). Pehle aik app pe system test hoga.
-   - **paused** (Play pe live hain, marketing baad mein ON): Islam 365, Neon Snake Rush, FitHome. `status: live` karte hi shamil.
-   - **planned:** Khaleej Rozgar, VoiceReply, Cricket Pulse, Exam Tayari, Hisab Kitab, AI Coach, Speed Test, Phone Ping, QR Scanner, TV Remote, Football Live, AI Resume, SellBoost.
-   - App naam spec mein "PakJob" tha; Play pe asal naam **PakJobs Daily** hai — wahi rakha. "cricket" = **Cricket Pulse** (`com.cricketpulse.mza`).
-   - **VoiceReply** ka project laptop pe nahi mila → `package_name: TODO`. Live karne se pehle package name chahiye.
-   - Typing Master (sirf web) shamil nahi — ye Play app nahi.
-4. **Social accounts:** aik global set of secrets (`META_PAGE_ID` ...). Jis app ka apna Page/Channel ho uske liye secret ke peeche `_APPID` (e.g. `META_PAGE_TOKEN_ISLAM365`). Pehle PakJobs wala Page/Instagram global ke taur pe.
+3. **Apps list (Shahid, 2026-12-08):** sirf 3 apps. Baqi purani apps ki marketing **nahi** hogi; aage jo nai app banegi wo `/add-app` se add hogi.
+   - **live:** PakJobs Daily (`com.pakjobs.daily.mza`) — sab se pehle.
+   - **planned (agle number pe):** Khaleej Rozgar (`com.khaleejrozgar.jobs.mza`), phir UK & EU Jobs (`com.ukjobs.sponsor.mza`). Play pe live hone par `status: live`.
+   - UK app ke posts mein kabhi "visa/job guaranteed" nahi — sirf "employers that list sponsorship".
+4. **Social accounts:** aik global set of secrets (`META_PAGE_ID` ...). Jis app ka apna Page/Channel ho uske liye secret ke peeche `_APPID` (e.g. `META_PAGE_TOKEN_KHALEEJ_ROZGAR`). Pehle PakJobs wala Page/Instagram global ke taur pe.
 5. **Meta app Development mode:** haan, Development mode kaafi hai jab sirf aapke apne Page/Instagram/Threads (jin pe app mein aapka Admin/Tester role ho) use hon — App Review / Live mode ki zaroorat nahi. Phase 3 mein real test se confirm karunga; agar Meta ne rok lagayi to batā dunga.
 6. **X/Twitter aur TikTok:** band (`settings.yaml` → `platforms.x/tiktok: false`, check script inko ON karne pe error deta hai). Publishers modular hain (`src/publishers/<platform>.js`) taake baad mein add ho sakein.
 7. **Approval:** `approval_mode: pr` se shuru. `review_approval: true` (1-3 star replies Issue mein draft). `dry_run: true` default — real posting ke liye GitHub repo variable `DRY_RUN=false`.

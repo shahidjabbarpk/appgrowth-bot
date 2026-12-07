@@ -85,7 +85,7 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
    → Secret: **`THREADS_USER_ID`** (same tool `me` se `id`)
    - Threads token 60 din baad expire hota hai; bot khud refresh karega (Phase 3), aur 7 din pehle Telegram pe yaad dilayega.
 
-> Har app ka alag Page/Instagram hai? To secret ke aakhir mein app id lagayen: `META_PAGE_ID_ISLAM365`, `META_PAGE_TOKEN_ISLAM365`, `IG_USER_ID_ISLAM365`, `TELEGRAM_CHANNEL_ID_ISLAM365`. Na ho to upar wale (global) use hote hain.
+> Har app ka alag Page/Instagram hai? To secret ke aakhir mein app id lagayen: `META_PAGE_ID_KHALEEJ_ROZGAR`, `META_PAGE_TOKEN_KHALEEJ_ROZGAR`, `IG_USER_ID_KHALEEJ_ROZGAR`, `TELEGRAM_CHANNEL_ID_KHALEEJ_ROZGAR`. Na ho to upar wale (global) use hote hain.
 
 ---
 

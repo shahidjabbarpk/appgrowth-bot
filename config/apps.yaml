@@ -50,222 +50,23 @@ apps:
     <<: *defaults
     source_project: E:/Projects/khaleej-rozgar
 
-  - id: voicereply
-    name: "VoiceReply: Read & Reply Msg"
-    package_name: TODO   # project is computer pe nahi mila — package name batayen
-    play_url: TODO
+  - id: uk-jobs
+    name: "UK & EU Jobs: Local & Sponsor"
+    package_name: com.ukjobs.sponsor.mza
+    play_url: https://play.google.com/store/apps/details?id=com.ukjobs.sponsor.mza
     status: planned
-    one_line_pitch: "Messages bol kar sunata hai, aur aap awaz se reply kar sakte hain."
+    one_line_pitch: "UK aur Europe ki jobs, local aur visa-sponsorship wali, aik jagah."
     key_features:
-      - "Reads incoming messages aloud"
-      - "Hands-free voice replies"
-      - "Useful while driving or busy"
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur, ar, hi]
-    brand_colors: { primary: "#5B3CC4", secondary: "#FFFFFF", accent: "#2EC4B6" }
-    hashtags: ["#HandsFree", "#VoiceAssistant", "#AndroidApps", "#Productivity"]
-    <<: *defaults
-
-  - id: cricket
-    name: "Cricket Pulse"
-    package_name: com.cricketpulse.mza
-    play_url: https://play.google.com/store/apps/details?id=com.cricketpulse.mza
-    status: planned
-    one_line_pitch: "Live cricket scores aur match updates, tez aur saaf."
-    key_features:
-      - "Live scores and ball-by-ball updates"
-      - "Fixtures and results"
-      - "Match notifications"
-    audience_countries: [PK, IN, SA, AE, QA, KW, OM, BH]
-    languages: [ur, en, hi]
-    brand_colors: { primary: "#0F7B3F", secondary: "#FFFFFF", accent: "#E63946" }
-    hashtags: ["#Cricket", "#LiveScore", "#CricketUpdates", "#CricketFans"]
-    <<: *defaults
-    source_project: E:/Projects/cricpulse
-    content_rules: "No team/board/ICC/PCB logos, no player photos, no match footage."
-
-  # ---- Play pe live hain, marketing baad mein ON karni hai (status: live kar dein) ----
-  - id: islam365
-    name: "Islam 365"
-    package_name: com.islam365.mza
-    play_url: https://play.google.com/store/apps/details?id=com.islam365.mza
-    status: paused
-    one_line_pitch: "Namaz times, Quran, Qibla aur roz ki duayen — aik app mein."
-    key_features: ["Prayer times", "Quran", "Qibla direction", "Daily duas"]
-    audience_countries: [PK, SA, AE, IN]
-    languages: [ur, en, ar]
-    brand_colors: { primary: "#0D5C46", secondary: "#FFFFFF", accent: "#C9A227" }
-    hashtags: ["#Islam", "#Namaz", "#Quran", "#Qibla"]
-    <<: *defaults
-    source_project: E:/Projects/islam365
-
-  - id: neon-snake
-    name: "Neon Snake Rush"
-    package_name: com.neonsnake.rush.mza
-    play_url: https://play.google.com/store/apps/details?id=com.neonsnake.rush.mza
-    status: paused
-    one_line_pitch: "Neon style snake game — simple controls, tez maza."
-    key_features: ["Neon graphics", "Simple swipe controls", "Offline play"]
-    audience_countries: [WORLDWIDE]
+      - "Jobs in the UK and Europe"
+      - "Filter for jobs whose employers list visa sponsorship"
+      - "Local jobs too"
+      - "Job alerts"
+    audience_countries: [GB, PK, IN, WORLDWIDE]
     languages: [en, ur]
-    brand_colors: { primary: "#0A0A1A", secondary: "#39FF14", accent: "#FF2E88" }
-    hashtags: ["#MobileGames", "#SnakeGame", "#AndroidGames"]
+    brand_colors: { primary: "#012169", secondary: "#FFFFFF", accent: "#C8102E" }
+    hashtags: ["#UKJobs", "#EuropeJobs", "#VisaSponsorship", "#JobsAbroad"]
     <<: *defaults
-    source_project: E:/Projects/snake-game-rn
+    source_project: E:/Projects/UKJobsApp
+    content_rules: "Never promise a visa or a job. Say 'employers that list sponsorship', not 'guaranteed sponsorship'."
 
-  - id: fithome
-    name: "FitHome"
-    package_name: com.fithome.workout.mza
-    play_url: https://play.google.com/store/apps/details?id=com.fithome.workout.mza
-    status: paused
-    one_line_pitch: "Ghar par workout aur calorie tracking, bina gym ke."
-    key_features: ["Home workout plans", "Calorie tracker", "Reminders", "Custom workouts", "Badges"]
-    audience_countries: [PK, SA, AE, IN]
-    languages: [en, ur]
-    brand_colors: { primary: "#FF5722", secondary: "#FFFFFF", accent: "#212121" }
-    hashtags: ["#HomeWorkout", "#Fitness", "#WorkoutAtHome"]
-    <<: *defaults
-    source_project: E:/Projects/fithome
-
-  # ---- Abhi Play pe live nahi (planned) ----
-  - id: exam-tayari
-    name: "Exam Tayari"
-    package_name: com.examtayari.mza
-    play_url: https://play.google.com/store/apps/details?id=com.examtayari.mza
-    status: planned
-    one_line_pitch: "Pakistan ke exams aur tests ki tayari, MCQs ke sath."
-    key_features: ["MCQs practice", "Test preparation", "Progress tracking"]
-    audience_countries: [PK]
-    languages: [ur, en]
-    brand_colors: { primary: "#1565C0", secondary: "#FFFFFF", accent: "#FFB300" }
-    hashtags: ["#ExamPreparation", "#MCQs", "#Pakistan"]
-    <<: *defaults
-    source_project: E:/Projects/imtihan-hub
-
-  - id: hisab-kitab
-    name: "Hisab Kitab"
-    package_name: com.hisabkitab.diary.mza
-    play_url: https://play.google.com/store/apps/details?id=com.hisabkitab.diary.mza
-    status: planned
-    one_line_pitch: "Ghar ka roz ka hisaab — doodh, naan, committee aur udhar aik diary mein."
-    key_features: ["Daily home expenses", "Committee (BC) tracking", "Udhar record"]
-    audience_countries: [PK]
-    languages: [ur, en]
-    brand_colors: { primary: "#2E7D32", secondary: "#FFFFFF", accent: "#F57C00" }
-    hashtags: ["#HisabKitab", "#HomeBudget", "#Pakistan"]
-    <<: *defaults
-    source_project: E:/Projects/ghar-hisaab
-
-  - id: ai-coach
-    name: "AI Coach"
-    package_name: com.aicoach.mentor.mza
-    play_url: https://play.google.com/store/apps/details?id=com.aicoach.mentor.mza
-    status: planned
-    one_line_pitch: "Teen AI coaches, jo phone par hi offline chalte hain."
-    key_features: ["3 coaches", "On-device AI", "Private by design"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#3949AB", secondary: "#FFFFFF", accent: "#00BFA5" }
-    hashtags: ["#AICoach", "#SelfImprovement", "#AndroidApps"]
-    <<: *defaults
-    source_project: E:/Projects/ai-coach
-
-  - id: speed-test
-    name: "Internet Speed Test"
-    package_name: com.netspeed.test.mza
-    play_url: https://play.google.com/store/apps/details?id=com.netspeed.test.mza
-    status: planned
-    one_line_pitch: "Apni internet speed aik tap mein check karein."
-    key_features: ["Download, upload and ping", "Simple one-tap test", "Test history"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#00897B", secondary: "#FFFFFF", accent: "#FFC107" }
-    hashtags: ["#SpeedTest", "#Internet", "#WiFi"]
-    <<: *defaults
-    source_project: E:/Projects/speed-test
-
-  - id: phone-ping
-    name: "Phone Ping"
-    package_name: com.phoneping.finder.mza
-    play_url: https://play.google.com/store/apps/details?id=com.phoneping.finder.mza
-    status: planned
-    one_line_pitch: "Taali ya awaz se apna gum hua phone dhoondein."
-    key_features: ["Clap to find", "Voice trigger", "Works on silent"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#D32F2F", secondary: "#FFFFFF", accent: "#FFD600" }
-    hashtags: ["#FindMyPhone", "#AndroidApps"]
-    <<: *defaults
-    source_project: E:/Projects/find-phone
-
-  - id: qr-scanner
-    name: "QR Scanner"
-    package_name: com.qrscanner.fastscan.mza
-    play_url: https://play.google.com/store/apps/details?id=com.qrscanner.fastscan.mza
-    status: planned
-    one_line_pitch: "QR aur barcode tez scan karein."
-    key_features: ["QR and barcode scan", "Scan history", "Create QR codes"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#212121", secondary: "#FFFFFF", accent: "#00C853" }
-    hashtags: ["#QRCode", "#Scanner", "#AndroidApps"]
-    <<: *defaults
-    source_project: E:/Projects/play-free-apps/01_qrscanner
-
-  - id: tv-remote
-    name: "TV Remote"
-    package_name: com.universalremote.tv.mza
-    play_url: https://play.google.com/store/apps/details?id=com.universalremote.tv.mza
-    status: planned
-    one_line_pitch: "Phone ko TV remote bana dein — IR ya Wi-Fi se."
-    key_features: ["IR remote", "Wi-Fi smart TV control", "Many TV brands"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#263238", secondary: "#FFFFFF", accent: "#29B6F6" }
-    hashtags: ["#TVRemote", "#SmartTV", "#AndroidApps"]
-    <<: *defaults
-    source_project: E:/Projects/tv-remote
-    content_rules: "Do not show TV brand logos."
-
-  - id: football-live
-    name: "Football Live"
-    package_name: com.footballlive.scores.mza
-    play_url: https://play.google.com/store/apps/details?id=com.footballlive.scores.mza
-    status: planned
-    one_line_pitch: "Football ke live scores aur fixtures."
-    key_features: ["Live scores", "Fixtures and results", "League tables"]
-    audience_countries: [WORLDWIDE]
-    languages: [en, ar, ur]
-    brand_colors: { primary: "#1B5E20", secondary: "#FFFFFF", accent: "#FFEB3B" }
-    hashtags: ["#Football", "#LiveScores", "#Soccer"]
-    <<: *defaults
-    source_project: E:/Projects/football-live
-    content_rules: "No club/league logos, no player photos, no match footage."
-
-  - id: ai-resume
-    name: "AI Resume Builder"
-    package_name: com.airesume.mza
-    play_url: https://play.google.com/store/apps/details?id=com.airesume.mza
-    status: planned
-    one_line_pitch: "Phone par professional CV banayein, offline AI ki madad se."
-    key_features: ["CV templates", "On-device AI writer", "PDF export"]
-    audience_countries: [PK, SA, AE, WORLDWIDE]
-    languages: [en, ur]
-    brand_colors: { primary: "#283593", secondary: "#FFFFFF", accent: "#FF7043" }
-    hashtags: ["#Resume", "#CV", "#JobSearch"]
-    <<: *defaults
-    source_project: E:/Projects/ai_resume_builder
-
-  - id: sellboost
-    name: "SellBoost"
-    package_name: com.sellboost.mza
-    play_url: https://play.google.com/store/apps/details?id=com.sellboost.mza
-    status: planned
-    one_line_pitch: "Apne online store ki social marketing aasan banayein."
-    key_features: ["Post scheduling", "Multiple stores", "Simple dashboard"]
-    audience_countries: [PK]
-    languages: [ur, en]
-    brand_colors: { primary: "#6A1B9A", secondary: "#FFFFFF", accent: "#FFAB00" }
-    hashtags: ["#SmallBusiness", "#OnlineStore", "#Pakistan"]
-    <<: *defaults
-    source_project: E:/Projects/sellboost-app
+  # Nai app banne par /add-app se yahan add karein.
