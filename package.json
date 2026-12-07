@@ -1,0 +1,16 @@
+{
+  "name": "appgrowth-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free automatic social posting + ASO for our Android apps (official APIs only)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node src/check.js",
+    "check:config": "node src/check.js --config-only",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}

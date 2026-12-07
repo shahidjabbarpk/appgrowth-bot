@@ -1,0 +1,69 @@
+# AppGrowth Bot — general settings
+
+timezone: Asia/Riyadh          # sab schedules is waqt ke hisaab se (UTC+3)
+dry_run: true                  # true = kuch post nahi hota, sirf log. Real posting ke liye false (ya DRY_RUN secret/variable)
+
+# "pr"  = har hafte ka naya batch Pull Request banta hai; merge = approve
+# "auto" = batch seedha content/queue mein
+approval_mode: pr
+
+# 1-3 star reviews ke replies GitHub Issue mein draft hon, aap approve karein tab post hon
+review_approval: true
+support_email: support@itgreenservices.com
+support_website: https://itgreenservices.com
+
+# Har platform ka din ka max posts (per app)
+daily_caps:
+  facebook: 2
+  instagram: 1
+  threads: 2
+  linkedin: 1
+  telegram: 3
+
+# Platforms on/off. x aur tiktok jaan boojh kar band (DECISIONS.md #6)
+platforms:
+  telegram: true
+  facebook: true
+  instagram: true
+  threads: true
+  linkedin: false              # optional — token bana lein to true karein
+  x: false
+  tiktok: false
+
+# Posting windows (Riyadh time). Pakistan = Riyadh + 2 ghante.
+posting_slots: ["09:00", "13:00", "19:00", "21:00"]
+
+api:
+  meta_graph_version: v24.0
+  threads_version: v1.0
+  linkedin_version: "202511"
+  publish_retries: 3
+
+images:
+  sizes: { feed: [1080, 1350], square: [1080, 1080] }
+  keep_days: 60
+
+aso:
+  max_requests_per_run: 50
+  delay_seconds: [2, 3]
+  title_max: 30
+  short_description_max: 80
+  full_description_max: 4000
+
+reviews:
+  max_reply_chars: 350
+
+linkedin_expiry_warn_days: 7
+
+# Local occasions (content generator inko use karta hai). Islamic dates har saal badalti hain — saal ke shuru mein update karein.
+calendar:
+  - { date: "2027-02-08", name: "Ramadan start (approx.)", countries: [PK, SA, AE, QA, KW, OM, BH] }
+  - { date: "2027-03-10", name: "Eid ul Fitr (approx.)", countries: [PK, SA, AE, QA, KW, OM, BH] }
+  - { date: "2027-03-23", name: "Pakistan Day", countries: [PK] }
+  - { date: "2027-05-17", name: "Eid ul Adha (approx.)", countries: [PK, SA, AE, QA, KW, OM, BH] }
+  - { date: "2027-08-14", name: "Pakistan Independence Day", countries: [PK] }
+  - { date: "2027-09-23", name: "Saudi National Day", countries: [SA] }
+  - { date: "2026-12-02", name: "UAE National Day", countries: [AE] }
+  - { date: "2026-12-18", name: "Qatar National Day", countries: [QA] }
+  - { date: "2026-12-25", name: "Quaid-e-Azam Day", countries: [PK] }
+  - { date: "2027-02-22", name: "Saudi Founding Day", countries: [SA] }

@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-07T22:12:32.991Z",
+  "results": [
+    {
+      "status": "ok",
+      "name": "Config files"
+    },
+    {
+      "status": "skip",
+      "name": "Package names"
+    },
+    {
+      "status": "ok",
+      "name": "Mode"
+    },
+    {
+      "status": "fail",
+      "name": "Telegram bot"
+    },
+    {
+      "status": "fail",
+      "name": "Telegram private chat (notifications)"
+    },
+    {
+      "status": "fail",
+      "name": "Telegram channel (bot is admin)"
+    },
+    {
+      "status": "fail",
+      "name": "Facebook Page token"
+    },
+    {
+      "status": "fail",
+      "name": "Instagram Business account"
+    },
+    {
+      "status": "fail",
+      "name": "Threads token"
+    },
+    {
+      "status": "skip",
+      "name": "LinkedIn token (optional)"
+    },
+    {
+      "status": "fail",
+      "name": "Gemini API (free tier)"
+    },
+    {
+      "status": "fail",
+      "name": "Google Play service account"
+    }
+  ]
+}
