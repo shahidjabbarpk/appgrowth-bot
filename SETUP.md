@@ -151,3 +151,10 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 - Post 24 ghante se zyada late ho to skip ("missed") hoti hai, late post nahi hoti. 3 baar fail = "failed" + Telegram message.
 - Instagram/Threads image ko public URL se uthate hain, is liye batch PR merge hone ke baad hi post ho sakti hai.
 - Threads token 60 din ka hai; health workflow har Monday renew karta hai. Agar Telegram par "npm run refresh:threads" ka message aaye to laptop par ye chalayein.
+
+## Blogger (auto)
+
+- Google Cloud project `appgrowth-bot-sj`: Blogger API on, OAuth app **In production**, Desktop client "AppGrowth Blogger".
+- Token dobara chahiye ho (revoke/expire): `npm run auth:blogger` → link kholo → Continue. Secrets khud update ho jate hain.
+- Workflow `blogger.yml` roz 11:40 PK: Mon/Thu jobs roundup, Tue/Sat Gemini guide. Sirf Play Store link. DRY_RUN repo variable follow karta hai.
+- Manual: Actions → blogger → Run workflow (kind = roundup/guide, dry_run = true/false).

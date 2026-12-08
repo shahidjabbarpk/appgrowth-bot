@@ -38,6 +38,10 @@ apps:
       platforms: [telegram, facebook, threads]
       max_jobs_per_post: 8
       daily_max: { telegram: 8, facebook: 4, threads: 3 }
+    blogger:
+      blog_id: '5211756158470883320'
+      roundup_days: [1, 4]   # Mon, Thu (0=Sun): open jobs roundup from jobs_feed
+      guide_days: [2, 6]     # Tue, Sat: Gemini-written guide (no links except the Play CTA)
 
   - id: khaleej-rozgar
     name: "Gulf Jobs: Khaleej Rozgar"

@@ -1,0 +1,61 @@
+name: blogger
+
+# Own Blogger blog via official Blogger API v3. Daily 11:40 Pakistan time; the app config
+# decides the kind (roundup_days / guide_days), max one post per day. DRY_RUN = repo variable.
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'roundup | guide (blank = by weekday)'
+        required: false
+      dry_run:
+        description: 'true = only build, false = really post (blank = repo variable)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blogger
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Blogger post
+        id: post
+        continue-on-error: true
+        run: node src/blogger-post.js ${KIND:+--kind "$KIND"}
+        env:
+          KIND: ${{ inputs.kind }}
+          DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'true' }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Commit state
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/blogger-state
+          git add -A data/blogger-state
+          git diff --cached --quiet && exit 0
+          git commit -m "blogger: update state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Fail if the post failed
+        if: steps.post.outcome == 'failure'
+        run: exit 1
