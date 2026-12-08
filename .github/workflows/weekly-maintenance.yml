@@ -90,7 +90,7 @@ jobs:
       - name: Save run ledger
         if: always()
         run: |
-          node -e "import('./src/lib/ledger.js').then(m=>m.record({task:'weekly-maintenance',status:'${{ steps.report.outputs.problems }}'==='0'?'ok':'partial',counts:{problems:Number('${{ steps.report.outputs.problems }}'||0)},notifyAlerts:false}))"
+          node -e "import('./src/lib/ledger.js').then(m=>m.record({task:'weekly-maintenance',status:'${{ steps.report.outputs.problems }}'==='0'?'ok':'partial',counts:{problems:Number('${{ steps.report.outputs.problems }}'||0)}},{notifyAlerts:false}))"
           bash .github/scripts/commit-state.sh "weekly-maintenance: ledger [skip ci]" data/runs data/alerts
       - name: Alert on failure
         if: failure()
