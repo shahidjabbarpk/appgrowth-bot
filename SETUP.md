@@ -158,3 +158,9 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 - Token dobara chahiye ho (revoke/expire): `npm run auth:blogger` → link kholo → Continue. Secrets khud update ho jate hain.
 - Workflow `blogger.yml` roz 11:40 PK: Mon/Thu jobs roundup, Tue/Sat Gemini guide. Sirf Play Store link. DRY_RUN repo variable follow karta hai.
 - Manual: Actions → blogger → Run workflow (kind = roundup/guide, dry_run = true/false).
+
+## Phase 4 – Reports (auto)
+
+- `insights.yml` har Itwar 09:00 PK: FB/IG/Threads posts ke numbers (reach, views, likes, comments, shares, saves, clicks) → `data/insights.csv` + `data/insights-summary.json` (agle hafte ki posts isi se seekhti hain) + Telegram report. Telegram channel ke stats Bot API nahi deta.
+- `health.yml` roz: pichle 24 ghante ka Telegram summary (posted / failed / missed, new-jobs posts, Blogger).
+- Errors foran Telegram par aate hain (publish, jobs-post, blogger).

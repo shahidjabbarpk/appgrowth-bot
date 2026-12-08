@@ -56,7 +56,7 @@ for (const app of apps) {
           const r = await PUBLISHERS[platform].publish(post, { imagePaths: [], imageUrls: [], settings, retries: settings.api.publish_retries ?? 3 });
           st.posted.push(...sel.fresh.map((j) => j.id));
           st.reminded.push(...sel.remind.map((j) => j.id));
-          state.log.push({ day: today, platform });
+          state.log.push({ day: today, platform, kind, remote_id: r.remote_id, url: r.url, posted_at: new Date().toISOString() });
           log.info(`✅ [${app.id}/${platform}] ${sel.fresh.length} new + ${sel.remind.length} reminders ${r.url || r.remote_id}`);
         } catch (e) {
           failures++;

@@ -17,7 +17,9 @@
     "publish:dry": "node src/publish.js --dry-run",
     "refresh:threads": "node src/refresh-threads.js",
     "auth:blogger": "node src/blogger-auth.js",
-    "blogger": "node src/blogger-post.js"
+    "blogger": "node src/blogger-post.js",
+    "insights": "node src/insights.js",
+    "summary": "node src/daily-summary.js"
   },
   "dependencies": {
     "playwright": "^1.65.2",

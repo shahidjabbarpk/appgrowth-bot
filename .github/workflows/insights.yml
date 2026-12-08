@@ -1,0 +1,49 @@
+name: insights
+
+# Weekly, Sunday 09:00 Pakistan (04:00 UTC) = one hour before generate-content, so the next
+# batch learns from last week. FB/IG/Threads metrics via official APIs -> data/insights.csv
+# + data/insights-summary.json, and a Telegram report.
+on:
+  schedule:
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'How many days back (default 7)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Collect insights
+        run: node src/insights.js --days "${DAYS:-7}"
+        env:
+          DAYS: ${{ inputs.days }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Commit data
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/insights.csv data/insights-summary.json
+          git diff --cached --quiet && exit 0
+          git commit -m "insights: weekly update [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
