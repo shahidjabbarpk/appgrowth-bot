@@ -34,15 +34,22 @@ export async function geminiJson(prompt) {
 async function geminiOnce(prompt, model) {
   const key = secret('GEMINI_API_KEY');
   if (!key || !model) throw new Error('GEMINI_API_KEY / GEMINI_MODEL not set');
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.9 },
-    }),
-    signal: AbortSignal.timeout(180000),
-  });
+  let res;
+  try {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.9 },
+      }),
+      signal: AbortSignal.timeout(300000),
+    });
+  } catch (e) {
+    const err = new Error(`Gemini network/timeout: ${e.message}`);
+    err.retryable = true;
+    throw err;
+  }
   const data = await res.json().catch(() => ({}));
   if (res.status === 429) throw new QuotaError(data?.error?.message || 'Gemini quota exceeded');
   if (!res.ok) {
