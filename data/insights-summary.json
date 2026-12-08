@@ -1,0 +1,29 @@
+{
+ "pakjob": {
+  "week_ending": "2026-12-08",
+  "totals": {
+   "facebook": {
+    "posts": 1,
+    "reach": 0,
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   }
+  },
+  "top": [
+   {
+    "platform": "facebook",
+    "type": "feature",
+    "template": "phone",
+    "language": "ur",
+    "score": 0,
+    "caption": "کیا آپ PPSC یا FPSC کے ٹیسٹ کی تیاری کر رہے ہیں؟\nPakJobs Daily میں موجود Exam Ce"
+   }
+  ],
+  "bottom": [],
+  "jobs_posts": 0
+ }
+}
