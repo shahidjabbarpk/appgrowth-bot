@@ -30,7 +30,7 @@
     "yaml": "^2.6.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@fontsource/noto-naskh-arabic": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "@fontsource/noto-sans": "^5.3.1",
