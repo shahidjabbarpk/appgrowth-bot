@@ -33,6 +33,12 @@ platforms:
 # Posting windows (Riyadh time). Pakistan = Riyadh + 2 ghante.
 posting_slots: ["09:00", "13:00", "19:00", "21:00"]
 
+# Publisher: posts later than this after their slot are skipped (never posted late)
+publish:
+  max_late_hours: 24
+  max_attempts: 3        # per post, across runs
+  repo: shahidjabbarpk/appgrowth-bot   # public repo -> images served from raw.githubusercontent (IG/Threads need a URL)
+
 api:
   meta_graph_version: v27.0
   threads_version: v1.0

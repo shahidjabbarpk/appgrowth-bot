@@ -1,0 +1,63 @@
+name: publish
+
+# Runs a few minutes after each posting slot (Riyadh 09/13/19/21 = UTC 06/10/16/18).
+# Posts whatever is due in content/queue, then commits the updated status back.
+# DRY_RUN comes from the repo variable DRY_RUN (default 'true' = nothing is posted).
+on:
+  schedule:
+    - cron: '7 6,10,16,18 * * *'
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Post id to publish right now (optional, e.g. pakjob-2026-W51-telegram-01)'
+        required: false
+      dry_run:
+        description: 'true = only log, false = really post (blank = repo variable)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Publish due posts
+        id: publish
+        continue-on-error: true
+        run: |
+          if [ -n "$POST_ID" ]; then node src/publish.js --id "$POST_ID" --force; else node src/publish.js; fi
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'true' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: Commit post status
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/queue content/posted
+          git diff --cached --quiet && exit 0
+          git commit -m "publish: update post status [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Fail if a post failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1

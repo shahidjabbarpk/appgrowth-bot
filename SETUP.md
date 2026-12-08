@@ -142,3 +142,12 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 | THREADS_TOKEN / THREADS_USER_ID | Threads API | Haan |
 | PLAY_SERVICE_ACCOUNT_JSON | Google Cloud JSON key | Haan |
 | LINKEDIN_TOKEN / LINKEDIN_AUTHOR_URN / LINKEDIN_TOKEN_EXPIRES | LinkedIn developers | Nahi |
+
+## Phase 3 — Publishing
+
+- `publish` workflow har slot ke 7 minute baad chalta hai (Riyadh 09/13/19/21). Jo post ka time ho chuka ho aur daily cap ke andar ho, wo post hoti hai.
+- Real posting tab hogi jab repo variable `DRY_RUN` = `false` ho (Settings → Secrets and variables → Actions → Variables). Warna sirf log.
+- Ek post abhi test karni ho: Actions → publish → Run workflow → `post_id` aur `dry_run=false`.
+- Post 24 ghante se zyada late ho to skip ("missed") hoti hai, late post nahi hoti. 3 baar fail = "failed" + Telegram message.
+- Instagram/Threads image ko public URL se uthate hain, is liye batch PR merge hone ke baad hi post ho sakti hai.
+- Threads token 60 din ka hai; health workflow har Monday renew karta hai. Agar Telegram par "npm run refresh:threads" ka message aaye to laptop par ye chalayein.
