@@ -56,3 +56,10 @@ test('maintenance: ISO week label', () => {
   assert.equal(isoWeekLabel(new Date('2026-12-11T02:00:00Z')), '2026-50');
   assert.equal(isoWeekLabel(new Date('2027-01-01T02:00:00Z')), '2026-53');
 });
+
+test('maintenance: runs grouped by workflow id (old runs may carry the file path as name)', () => {
+  const w = summarizeRuns([{ ...run('daily-tasks', 'success'), workflow_id: 7 }, { ...run('.github/workflows/daily-tasks.yml', 'failure'), workflow_id: 7 }]);
+  assert.equal(w.length, 1);
+  assert.equal(w[0].name, 'daily-tasks');
+  assert.equal(w[0].latestFailed, false);
+});

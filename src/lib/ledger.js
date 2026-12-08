@@ -54,3 +54,13 @@ export async function record({ task, status, counts = {}, note = '', app = '', e
   log.info(`[ledger] ${task}: ${status} ${JSON.stringify(counts)}`);
   return entry;
 }
+
+// Two workflows may write the same ledger file at the same time (e.g. health.yml and weekly-maintenance
+// both record "health"). On push conflict the runs of both sides are merged (by time, no duplicates).
+export function mergeLedger(theirs, ours) {
+  const seen = new Set();
+  const runs = [...(theirs?.runs || []), ...(ours?.runs || [])]
+    .filter((r) => { const k = `${r.at}|${r.status}|${r.run || ''}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  return { ...(theirs || {}), ...(ours || {}), runs: runs.slice(-24) };
+}

@@ -5,7 +5,7 @@
 export function summarizeRuns(runs, { slowMinutes = 20 } = {}) {
   const by = {};
   for (const r of runs) {
-    const w = (by[r.name] ||= { name: r.name, total: 0, failed: 0, cancelled: 0, slow: 0, lastFail: '', latestFailed: r.conclusion === 'failure' || r.conclusion === 'timed_out' });
+    const w = (by[r.workflow_id ?? r.name] ||= { name: r.name, total: 0, failed: 0, cancelled: 0, slow: 0, lastFail: '', latestFailed: r.conclusion === 'failure' || r.conclusion === 'timed_out' });
     w.total++;
     if (r.conclusion === 'failure' || r.conclusion === 'timed_out') { w.failed++; w.lastFail ||= r.html_url; }
     if (r.conclusion === 'cancelled') w.cancelled++;

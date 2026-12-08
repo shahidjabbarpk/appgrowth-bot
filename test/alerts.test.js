@@ -108,3 +108,13 @@ test('ledger files live in data/runs/<Riyadh day>/<task>.json', () => inTmp(asyn
   assert.ok(existsSync('data/runs/2026-12-09/x.json'));
   assert.equal(JSON.parse(readFileSync('data/runs/2026-12-09/x.json', 'utf8')).runs[0].dry, true);
 }));
+
+test('ledger: concurrent writers are merged, no run lost, no duplicates, max 24', async () => {
+  const { mergeLedger } = await import('../src/lib/ledger.js');
+  const a = { task: 'health', runs: [{ at: '2026-12-08T06:00:00Z', status: 'ok' }, { at: '2026-12-08T07:00:00Z', status: 'ok' }] };
+  const b = { task: 'health', runs: [{ at: '2026-12-08T06:00:00Z', status: 'ok' }, { at: '2026-12-08T06:30:00Z', status: 'failed' }] };
+  const m = mergeLedger(a, b);
+  assert.deepEqual(m.runs.map((r) => r.at.slice(11, 16)), ['06:00', '06:30', '07:00']);
+  const many = { runs: Array.from({ length: 30 }, (_, i) => ({ at: `2026-12-08T${String(i % 24).padStart(2, '0')}:${String(i).padStart(2, '0')}:00Z`, status: 'ok' })) };
+  assert.equal(mergeLedger(many, {}).runs.length, 24);
+});
