@@ -172,3 +172,10 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 - Har reply: max 350 chars, rating mangna mana, inaam mana, link mana; 1–3★ mein support email lazmi.
 - Repo public hai: issue mein reviewer ka naam nahi daala jata.
 - Somvar: hafte ki shikayaton ka khulasa Telegram par.
+
+## Phase 6 – ASO (har mahine)
+
+- `aso-research.yml` har mahine ki 1 tareekh (ya Actions → aso-research → Run, ya `/aso pakjob`): maujooda Play listing (API) + keyword/competitor research (google-play-scraper, read-only, max 50 requests, 2–3 sec gap, cache) + ranking `aso/<app>/rankings.csv` + report `aso/<app>/report-YYYY-MM.md` + nayi listing → PR "ASO update <app> <month>" + Telegram link.
+- PR dekh kar **Merge** = Play par publish (`aso-publish.yml`). Merge na karein to kuch nahi badlega. Purani listing `aso/<app>/history/` mein (rollback).
+- PakJobs: title lock hai (Shahid wala), disclaimer + official source links ka hissa hamesha waisa hi rehta hai (Play "Misleading Claims" fix).
+- Agar research ke baad listing Play Console mein haath se badli ho to publish khud ruk jata hai.

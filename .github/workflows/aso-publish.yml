@@ -1,0 +1,50 @@
+name: aso-publish
+
+# Runs ONLY when an "ASO update" PR (branch aso/<app>-<month>) is merged into main.
+# Pushes the merged listing to Google Play (edits.insert -> listings.update -> edits.commit)
+# and keeps the previous listing in aso/<app>/history/ for rollback.
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aso-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'aso/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Publish listing
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          A=$(echo "$HEAD_REF" | sed -E 's#^aso/(.+)-[0-9]{4}-[0-9]{2}$#\1#')
+          node src/aso/publish.js --app "$A"
+      - name: Commit history
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A aso
+          git diff --cached --quiet && exit 0
+          git commit -m "aso: published listing + history [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

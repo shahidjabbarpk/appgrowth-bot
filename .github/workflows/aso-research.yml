@@ -1,0 +1,60 @@
+name: aso-research
+
+# 1st of every month 10:00 Pakistan (05:00 UTC) + manual. Read-only research + proposal,
+# then a Pull Request "ASO update <app> <month>". Nothing goes to Play until you MERGE it.
+on:
+  schedule:
+    - cron: '0 5 1 * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'App id (blank = all live apps with an aso: section)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: aso-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Research + PR per app
+        env:
+          APP: ${{ inputs.app }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MONTH=$(date -u +%Y-%m)
+          APPS="${APP:-$(node -e "import('./src/lib/config.js').then(m=>console.log(m.loadApps().filter(a=>a.status==='live'&&a.aso).map(a=>a.id).join(' ')))")}"
+          for A in $APPS; do
+            git checkout -q main
+            node src/aso/research.js --app "$A" || { echo "research failed for $A"; continue; }
+            BR="aso/$A-$MONTH"
+            git checkout -q -B "$BR"
+            git add aso/$A/rankings.csv aso/$A/proposed.json aso/$A/report-$MONTH.md
+            git diff --cached --quiet && { echo "no changes for $A"; continue; }
+            git commit -q -m "ASO update $A $MONTH"
+            git push -q -f origin "$BR"
+            URL=$(gh pr list --head "$BR" --json url -q '.[0].url')
+            [ -z "$URL" ] && URL=$(gh pr create --base main --head "$BR" --title "ASO update $A $MONTH" --body-file "aso/$A/report-$MONTH.md" --label aso)
+            MSG="🔎 ASO report + nayi listing ($A, $MONTH) tayyar. Dekh kar Merge karein – merge = Play par publish: $URL" \
+              node -e "import('./src/notify/telegram.js').then(m=>m.notify(process.env.MSG))"
+          done

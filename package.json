@@ -22,6 +22,7 @@
     "summary": "node src/daily-summary.js"
   },
   "dependencies": {
+    "google-play-scraper": "^10.1.4",
     "playwright": "^1.65.2",
     "yaml": "^2.6.0"
   },

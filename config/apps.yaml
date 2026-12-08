@@ -24,6 +24,11 @@ apps:
       - "Job alerts by notification"
       - "Exam Center for test preparation"
       - "Save jobs and check last dates"
+      - "Private jobs in major cities (employers can post; every post is reviewed)"
+      - "Results, merit lists, interview calls and roll number slips (linked to official pages)"
+      - "Timed mock tests, subject-wise MCQs and official past papers"
+      - "CV maker with photo, PDF download (stays on the phone)"
+      - "Last-date reminders 3 days and 1 day before; English and Urdu"
     audience_countries: [PK]
     languages: [ur, en]
     brand_colors: { primary: "#0B7A3E", secondary: "#FFFFFF", accent: "#F4B400" }
@@ -38,6 +43,12 @@ apps:
       platforms: [telegram, facebook, threads]
       max_jobs_per_post: 8
       daily_max: { telegram: 8, facebook: 4, threads: 3 }
+    aso:
+      country: pk
+      seeds: ["govt jobs", "sarkari naukri", "pakistan jobs", "ppsc jobs", "fpsc jobs", "army jobs", "nts test", "jobs alert"]
+      track: ["govt jobs", "govt jobs pakistan", "pakistan jobs", "jobs in pakistan", "sarkari naukri", "ppsc jobs", "fpsc jobs", "pak army jobs", "nts test preparation", "cv maker"]
+      lock_title: true          # Shahid ne title 2026-12-04 rakha – ASO title nahi badlega
+      keep_compliance_block: true   # disclaimer + official source links (Play "Misleading Claims" fix) hamesha waisa hi
     blogger:
       blog_id: '5211756158470883320'
       roundup_days: [1, 4]   # Mon, Thu (0=Sun): open jobs roundup from jobs_feed
