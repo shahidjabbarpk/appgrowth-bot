@@ -27,3 +27,7 @@
 22. **Dependabot:** hafta (Thursday) npm + github-actions; patch/minor ci green hone ke baad khud squash-merge, major aap ke liye.
 23. **Comments auto-reply:** Meta token mein `pages_read_user_content / pages_manage_engagement / instagram_manage_comments` nahi — module abhi sirf naye comments Telegram par bhejta hai ("skipped" agar permission na ho). Doosron ki posts par comment kabhi nahi.
 24. **Digest / manual texts:** sirf feed ki asli, aaj ki, khuli jobs. "Guaranteed", fees ya jhoote wade kabhi nahi.
+25. **ci alerts:** ci workflow sirf `contents: read` (PRs ke liye mehfooz) — is liye ci ka alert state save nahi hota: har fail par alert, theek hone ka message nahi. Baqi sab workflows ka state `data/alerts` mein.
+26. **State commits:** `.github/scripts/commit-state.mjs` — latest main ke upar temp worktree mein commit; ledger files merge hoti hain, baqi files mein is run ki copy. 5 koshishein.
+27. **Alert proof (2026-12-08):** jaan boojh kar fail (`daily-tasks` mode `alert-test-fail`) + jaan boojh kar missing task (`alert-test-missing`, temp) Actions se Telegram par bheje; phir temp task hataya aur theek run se "✅ Theek ho gaya" aaya.
+

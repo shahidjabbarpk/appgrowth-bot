@@ -26,6 +26,9 @@ actionlint + gitleaks CI mein chalte hain (laptop par binaries download nahi kiy
 | daily-tasks.yml + watchdog.yml YAML parse hi nahi hoti thin (actionlint ne pakra) | .github/workflows/daily-tasks.yml, watchdog.yml | `run:` plain string mein `": "` | `run: |` block | CI: actionlint |
 | Shellcheck: unused loop var, unquoted paths, `$(...)` word-splitting | 8 workflows | — | quote + arrays + `{ } >> $GITHUB_OUTPUT` | CI: actionlint |
 | State push fail: `cannot pull with rebase: unstaged changes` / `i: unbound variable` | .github/scripts/commit-state.sh + 7 workflows | Doosri files (health.json) badli hui; rename ke baad `$i` reh gaya | `pull --rebase --autostash`, `$n` | Manual test: concurrent push + dirty file (temp repo) |
+| Do workflows aik hi ledger file likhen to rebase conflict, run ka record ghayab | .github/scripts/commit-state.mjs (naya) | Har workflow apni copy push karta | Temp worktree + latest main par copy; `data/runs` files merge (runs ka union) | alerts: ledger merge; manual concurrent-push test |
+| daily-tasks / aso-publish / weekly ka workflow alert kabhi "theek ho gaya" nahi hota | 3 workflows | Script doosre task naam se record karti, `task-<workflow>` band hi nahi hota | `src/alerts/on-success.js` step | Actions par prove: fail → alert, theek run → ✅ |
+| Weekly report mein aik workflow do naamon se (purane runs mein file path) | src/lib/maintenance.js | Naam se group | `workflow_id` se group | maintenance: group by id |
 | Public repo mein reviewers ke naam | src/reviews.js | Issue mein naam | Naam hataye | reviews tests |
 
 Naye tests: `test/alerts.test.js` (alert dedupe 6h, RED 3 din, recovery, ledger + Healthchecks ping, watchdog),

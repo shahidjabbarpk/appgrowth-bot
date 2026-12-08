@@ -82,6 +82,11 @@ jobs:
               await alert({ key: 'weekly-' + j.week, title: 'Weekly check: ' + j.problems.length + ' masle', app: 'bot', step: 'weekly-maintenance',
                 error: j.problems.slice(0, 3).join(' | '), fix: 'Issue dekhein; auto-fix PR aa raha hai ya /fix-bugs chalayen', link: '$URL' });
             });"
+      - name: Close old failure alert (this run is fine)
+        if: success()
+        env:
+          TASK: weekly-maintenance
+        run: node src/alerts/on-success.js
       - name: Save run ledger
         if: always()
         run: |
