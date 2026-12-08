@@ -5,23 +5,34 @@ export class QuotaError extends Error {}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// 500/503 ("high demand") are temporary: retry with backoff (30s, 90s, 180s).
+// 500/503 ("high demand") are temporary: retry with backoff, then try the fallback model
+// (GEMINI_FALLBACK_MODEL, default gemini-3.5-flash — also free tier).
 export async function geminiJson(prompt) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await geminiOnce(prompt);
-    } catch (e) {
-      if (!e.retryable || attempt >= 3) throw e;
-      const wait = [30, 90, 180][attempt] * 1000;
-      console.warn(`Gemini busy (${e.message.slice(0, 60)}), retry in ${wait / 1000}s`);
-      await sleep(wait);
+  const primary = secret('GEMINI_MODEL').replace(/^models\//, '');
+  const fallback = (secret('GEMINI_FALLBACK_MODEL') || 'gemini-3.5-flash').replace(/^models\//, '');
+  const models = fallback && fallback !== primary ? [primary, fallback] : [primary];
+  let last;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await geminiOnce(prompt, model);
+      } catch (e) {
+        last = e;
+        if (!e.retryable) throw e;
+        if (attempt < 2) {
+          const wait = [30, 90][attempt] * 1000;
+          console.warn(`Gemini ${model} busy (${e.message.slice(0, 60)}), retry in ${wait / 1000}s`);
+          await sleep(wait);
+        }
+      }
     }
+    console.warn(`Gemini ${model} still busy, trying next model`);
   }
+  throw last;
 }
 
-async function geminiOnce(prompt) {
+async function geminiOnce(prompt, model) {
   const key = secret('GEMINI_API_KEY');
-  const model = secret('GEMINI_MODEL').replace(/^models\//, '');
   if (!key || !model) throw new Error('GEMINI_API_KEY / GEMINI_MODEL not set');
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',

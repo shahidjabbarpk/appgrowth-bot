@@ -73,9 +73,15 @@ for (const app of targets) {
     // One repair round with the errors (Gemini only — costs one more free request)
     if (errs.length && source === 'gemini') {
       log.warn(`${app.id}: ${errs.length} problems, asking Gemini to fix once`);
-      raw = await geminiJson(`${prompt}\n\nYour previous answer had these problems, fix ALL of them and return the full JSON again:\n- ${errs.join('\n- ')}\n\nPrevious answer:\n${JSON.stringify(raw)}`);
-      posts = finalize(raw.posts || [], { app, settings, weekStart });
-      errs = validateBatch(posts, { apps, settings });
+      try {
+        const fixed = await geminiJson(`${prompt}\n\nYour previous answer had these problems, fix ALL of them and return the full JSON again:\n- ${errs.join('\n- ')}\n\nPrevious answer:\n${JSON.stringify(raw)}`);
+        const fixedPosts = finalize(fixed.posts || [], { app, settings, weekStart });
+        const fixedErrs = validateBatch(fixedPosts, { apps, settings });
+        if (fixedErrs.length <= errs.length) [posts, errs] = [fixedPosts, fixedErrs];
+      } catch (e) {
+        if (e instanceof QuotaError) throw e;
+        log.warn(`${app.id}: repair request failed (${e.message.slice(0, 80)}) — keeping the valid posts from the first answer`);
+      }
     }
     if (errs.length) {
       const bad = new Set(errs.map((e) => e.match(/^post (\S+)/)?.[1]));
