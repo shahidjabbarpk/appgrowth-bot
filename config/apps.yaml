@@ -31,6 +31,13 @@ apps:
     <<: *defaults
     posts_per_week: { facebook: 7, instagram: 4, threads: 5, linkedin: 0, telegram: 10 }
     source_project: E:/Projects/pakjobs-daily
+    # Har nayi job + last-date reminder ki post (src/jobs-post.js). Feed = app ka apna public jobs.json
+    jobs_feed:
+      url: https://raw.githubusercontent.com/shahidjabbarpk/pakjobs-daily/main/data/jobs.json
+      utc_offset_hours: 5            # Pakistan time for "today" / last dates
+      platforms: [telegram, facebook, threads]
+      max_jobs_per_post: 8
+      daily_max: { telegram: 8, facebook: 4, threads: 3 }
 
   - id: khaleej-rozgar
     name: "Gulf Jobs: Khaleej Rozgar"

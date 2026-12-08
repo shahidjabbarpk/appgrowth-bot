@@ -52,8 +52,10 @@ test('text: link kept, caption shortened to fit platform limits', () => {
   assert.ok(th.length <= 500, `threads ${th.length}`);
   assert.ok(th.endsWith(base.link));
   assert.ok(!th.includes('#B'), 'threads gets one tag only');
-  const tg = postText({ ...base, platform: 'telegram' });
-  assert.ok(tg.length <= 1024 && tg.endsWith(base.link));
+  const tg = postText({ ...base, platform: 'telegram', images: ['a.jpg'] });
+  assert.ok(tg.length <= 1024 && tg.endsWith(base.link), 'photo caption limit');
+  const tgText = postText({ ...base, caption: 'x'.repeat(5000), platform: 'telegram' });
+  assert.ok(tgText.length <= 4096 && tgText.endsWith(base.link), 'text message limit');
   const ig = postText({ ...base, caption: 'hi', platform: 'instagram' });
   assert.ok(!ig.includes('http'), 'instagram has no link');
 });

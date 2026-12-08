@@ -1,0 +1,56 @@
+name: jobs-post
+
+# New jobs + "last date soon" reminders from the app's own feed -> own channels.
+# Every 3 hours, 07:25-22:25 Pakistan time (UTC+5). DRY_RUN = repo variable (default 'true').
+on:
+  schedule:
+    - cron: '25 2,5,8,11,14,17 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = only log, false = really post (blank = repo variable)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobs-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Post new jobs
+        id: post
+        continue-on-error: true
+        run: node src/jobs-post.js
+        env:
+          DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'true' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: Commit state
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/jobs-state
+          git diff --cached --quiet && exit 0
+          git commit -m "jobs-post: update state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Fail if a post failed
+        if: steps.post.outcome == 'failure'
+        run: exit 1
