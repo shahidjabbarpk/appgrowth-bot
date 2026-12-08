@@ -1,49 +1,60 @@
 {
-  "checked_at": "2026-12-08T02:53:31.104Z",
+  "checked_at": "2026-12-08T17:40:08.249Z",
   "results": [
     {
       "status": "ok",
-      "name": "Config files"
+      "name": "Config files",
+      "detail": "3 apps, 1 live"
     },
     {
       "status": "ok",
-      "name": "Mode"
+      "name": "Mode",
+      "detail": "DRY_RUN (nothing is posted), approval_mode=pr"
     },
     {
       "status": "ok",
-      "name": "Telegram bot"
+      "name": "Telegram bot",
+      "detail": "@jobsmarketingBot"
     },
     {
       "status": "ok",
-      "name": "Telegram private chat (notifications)"
+      "name": "Telegram private chat (notifications)",
+      "detail": "reachable"
     },
     {
       "status": "ok",
-      "name": "Telegram channel (bot is admin)"
+      "name": "Telegram channel (bot is admin)",
+      "detail": "bot is admin"
     },
     {
       "status": "ok",
-      "name": "Facebook Page token"
+      "name": "Facebook Page token",
+      "detail": "PakJobs Daily - Govt Jobs Pakistan"
     },
     {
       "status": "ok",
-      "name": "Instagram Business account"
+      "name": "Instagram Business account",
+      "detail": "@shahidjabbarpk, quota used 0/100 (24h)"
     },
     {
       "status": "ok",
-      "name": "Threads token"
+      "name": "Threads token",
+      "detail": "@shahidjabbarpk"
     },
     {
       "status": "skip",
-      "name": "LinkedIn token (optional)"
+      "name": "LinkedIn token (optional)",
+      "detail": "secret not set: LINKEDIN_TOKEN, LINKEDIN_AUTHOR_URN"
     },
     {
       "status": "ok",
-      "name": "Gemini API (free tier)"
+      "name": "Gemini API (free tier)",
+      "detail": "Gemini 3.8 Flash"
     },
     {
       "status": "ok",
-      "name": "Google Play service account"
+      "name": "Google Play service account",
+      "detail": "reviews readable for pakjob"
     }
   ]
 }
