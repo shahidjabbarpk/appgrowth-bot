@@ -7,8 +7,8 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for p in "$@"; do [ -e "$p" ] && git add -A "$p"; done
 git diff --cached --quiet && exit 0
 git commit -q -m "$msg"
-for _ in 1 2 3 4; do
-  git pull --rebase -q && git push -q && exit 0
-  sleep $((i * 5))
+for n in 1 2 3 4; do
+  git pull --rebase --autostash -q && git push -q && exit 0
+  sleep $((n * 5))
 done
 echo "push failed after retries"; exit 1

@@ -23,6 +23,9 @@ actionlint + gitleaks CI mein chalte hain (laptop par binaries download nahi kiy
 | fetchJson retry ka wait test nahi ho sakta tha | src/lib/http.js | Fixed 5s backoff | `backoffMs` option | robustness: retries/backoff |
 | Watchdog GitHub API rate limit (403) par crash | src/watchdog.js | Bina token API call | `gh auth token` fallback, error → "skipped" | — |
 | DECISIONS #8 purani support email batata tha | DECISIONS.md | Settings badli, doc nahi | Doc theek | — |
+| daily-tasks.yml + watchdog.yml YAML parse hi nahi hoti thin (actionlint ne pakra) | .github/workflows/daily-tasks.yml, watchdog.yml | `run:` plain string mein `": "` | `run: |` block | CI: actionlint |
+| Shellcheck: unused loop var, unquoted paths, `$(...)` word-splitting | 8 workflows | — | quote + arrays + `{ } >> $GITHUB_OUTPUT` | CI: actionlint |
+| State push fail: `cannot pull with rebase: unstaged changes` / `i: unbound variable` | .github/scripts/commit-state.sh + 7 workflows | Doosri files (health.json) badli hui; rename ke baad `$i` reh gaya | `pull --rebase --autostash`, `$n` | Manual test: concurrent push + dirty file (temp repo) |
 | Public repo mein reviewers ke naam | src/reviews.js | Issue mein naam | Naam hataye | reviews tests |
 
 Naye tests: `test/alerts.test.js` (alert dedupe 6h, RED 3 din, recovery, ledger + Healthchecks ping, watchdog),

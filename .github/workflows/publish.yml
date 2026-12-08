@@ -62,7 +62,7 @@ jobs:
           git add -A content/queue content/posted
           git diff --cached --quiet && exit 0
           git commit -m "publish: update post status [skip ci]"
-          for _ in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          for _ in 1 2 3; do git pull --rebase --autostash -q && git push && exit 0; sleep 5; done
           exit 1
       - name: Fail if a post failed
         if: steps.publish.outcome == 'failure'
