@@ -21,6 +21,11 @@ export async function playClient() {
         await call(`${AP}/${pkg}/edits/${e.id}`, { method: 'DELETE' }).catch(() => {});
       }
     },
+    // Read-only: a release track (e.g. production) with versions + release notes.
+    async track(pkg, name) {
+      const e = await call(`${AP}/${pkg}/edits`, { method: 'POST' });
+      try { return await call(`${AP}/${pkg}/edits/${e.id}/tracks/${name}`); } finally { await call(`${AP}/${pkg}/edits/${e.id}`, { method: 'DELETE' }).catch(() => {}); }
+    },
     // Writes listings in ONE edit and commits it (sends the change to Google review).
     async publish(pkg, listings) {
       const e = await call(`${AP}/${pkg}/edits`, { method: 'POST' });

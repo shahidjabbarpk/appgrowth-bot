@@ -14,6 +14,7 @@ import { geminiJson, QuotaError } from './content/gemini.js';
 import { finalize, validateBatch } from './content/build.js';
 import { previewMarkdown } from './content/preview.js';
 import { notify } from './notify/telegram.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({
   options: {
@@ -120,6 +121,7 @@ if (args.preview && batches.length) {
   writeFileSync(args.preview, previewMarkdown(batches, { settings, dryRun: isDryRun(settings) }));
 }
 
+await record({ task: 'generate-content', dry: isDryRun(settings), status: quotaHit || failed ? (batches.length ? 'partial' : 'failed') : 'ok', counts: { batches: batches.length, failed }, error: quotaHit ? 'Gemini free quota khatam' : failed ? `${failed} app(s) fail` : '' }, { notifyAlerts: false });
 if (quotaHit) {
   await notify(`⚠️ Gemini free quota khatam (${week}). Kal dobara try hoga. Jaldi chahiye to Claude Code mein /make-posts chalayen.`);
   process.exit(3);

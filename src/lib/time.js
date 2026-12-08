@@ -41,3 +41,10 @@ export function isoWeek(dateStr) {
 export function riyadhIso(dateStr, hhmm) {
   return `${dateStr}T${hhmm}:00+03:00`;
 }
+
+// YYYY-MM-DD and HH:MM as seen in Riyadh.
+export const riyadhDate = (date = new Date()) => ymd(riyadhParts(date));
+export function riyadhHHMM(date = new Date()) {
+  const t = new Date(date.getTime() + RIYADH_OFFSET_MIN * 60000);
+  return `${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`;
+}

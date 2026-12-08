@@ -1,0 +1,36 @@
+# Every expected task (watchdog.yml compares this with data/runs/<Riyadh date>/<id>.json).
+# Times are Asia/Riyadh (UTC+3). due_by = by this time the task should have a run today
+# (cron time + ~1h, because GitHub sometimes starts scheduled runs late).
+# every: daily | weekly (days: 0=Sun..6=Sat) | monthly (dom). manual: true = done by hand (reminder only).
+# external: run of another repo's workflow, read from the GitHub API (read-only).
+tasks:
+  # ---- PakJob data pipeline (pakjobs-daily repo, read-only check) ----
+  - { id: feed-scrape, title: "PakJobs naye jobs scraper", app: pakjob, every: daily, due_by: "10:00", external: true, repo: shahidjabbarpk/pakjobs-daily, workflow: scrape.yml }
+  - { id: feed-check-pakjob, title: "Jobs feed + sources health", app: pakjob, every: daily, due_by: "10:00", workflow: jobs-post.yml }
+  - { id: backup-pakjob, title: "Jobs data backup", app: pakjob, every: daily, due_by: "10:00", workflow: daily-tasks.yml }
+
+  # ---- posting on own channels ----
+  - { id: jobs-post, title: "Nayi jobs + last date posts (TG/FB/Threads)", app: pakjob, every: daily, due_by: "09:30", min_runs: 5, min_runs_by: "21:30", workflow: jobs-post.yml }
+  - { id: digest-pakjob, title: "Aaj ki nayi naukriyan (city-wise digest)", app: pakjob, every: daily, due_by: "19:30", workflow: daily-tasks.yml }
+  - { id: publish, title: "Scheduled posts (TG/FB/IG/Threads)", every: daily, due_by: "10:30", min_runs: 3, min_runs_by: "22:00", workflow: publish.yml }
+  - { id: app-update-pakjob, title: "App update announcement check", app: pakjob, every: daily, due_by: "10:00", workflow: daily-tasks.yml }
+  - { id: blogger, title: "Blogger post", app: pakjob, every: daily, due_by: "11:00", workflow: blogger.yml }
+  - { id: guides-indexnow, title: "Website guides + IndexNow", app: pakjob, every: daily, due_by: "10:00", external: true, repo: shahidjabbarpk/pakjobs-daily, workflow: guides.yml }
+
+  # ---- people ----
+  - { id: reviews, title: "Play reviews ke jawab", app: pakjob, every: daily, due_by: "09:45", workflow: reviews.yml }
+  - { id: comments-pakjob, title: "Apne FB/IG posts ke naye comments", app: pakjob, every: daily, due_by: "10:00", workflow: daily-tasks.yml }
+
+  # ---- reports / growth ----
+  - { id: health, title: "Health check (tokens + quota)", every: daily, due_by: "10:00", workflow: health.yml }
+  - { id: insights, title: "Weekly insights report", every: weekly, days: [0], due_by: "08:30", workflow: insights.yml }
+  - { id: generate-content, title: "Agle hafte ki posts (PR)", every: weekly, days: [0], due_by: "09:30", workflow: generate-content.yml }
+  - { id: aso-research, title: "ASO research + PR", app: pakjob, every: monthly, dom: 1, due_by: "09:30", workflow: aso-research.yml }
+  - { id: weekly-maintenance, title: "Weekly bug check", every: weekly, days: [5], due_by: "06:30", workflow: weekly-maintenance.yml }
+
+  # ---- manual (no official API) – reminder with ready-to-copy text: manual-pakjob ----
+  - { id: manual-pakjob, title: "Manual kaamon ka reminder bheja", app: pakjob, every: daily, due_by: "10:00", workflow: daily-tasks.yml }
+  - { id: fb-groups, title: "FB groups mein post (haath se)", app: pakjob, every: daily, manual: true }
+  - { id: whatsapp-channel, title: "WhatsApp Channel post (haath se)", app: pakjob, every: daily, manual: true }
+  - { id: pinterest, title: "Pinterest pin (haath se)", app: pakjob, every: daily, manual: true }
+  - { id: quora, title: "Quora jawab (haath se, max 1-3)", app: pakjob, every: daily, manual: true }

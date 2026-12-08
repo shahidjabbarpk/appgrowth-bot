@@ -11,6 +11,7 @@ import { log, redact } from './lib/log.js';
 import { selectDue, isTerminal } from './lib/due.js';
 import { PUBLISHERS, NEEDS_PUBLIC_URL } from './publishers/index.js';
 import { notify } from './notify/telegram.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({
   options: {
@@ -85,6 +86,8 @@ for (const { batch, post } of due) {
     log.error(`❌ ${where} attempt ${post.attempts}/${maxAttempts}: ${post.last_error}`);
   }
   batch.changed = true;
+  // Save after EVERY post: if the run dies later (timeout, crash), a posted post is never posted twice.
+  writeFileSync(batch.file, JSON.stringify(batch.data, null, 2) + '\n');
 }
 
 if (!dry) {
@@ -114,4 +117,7 @@ if (!dry && (posted.length || failed.length || missed.length)) {
   await notify(`Publish report\n${lines.join('\n')}`);
 }
 
+const gaveUp = failed.filter((p) => p.status === 'failed');
+await record({ task: 'publish', dry, status: failed.length ? (posted.length ? 'partial' : 'failed') : missed.length ? 'partial' : 'ok',
+  counts: { posted: posted.length, failed: failed.length, missed: missed.length }, error: [...failed.map((p) => `${p.platform} ${p.id}: ${p.last_error}`), ...(missed.length ? [`${missed.length} post(s) missed`] : [])].join('; ').slice(0, 400), note: gaveUp.length ? `${gaveUp.length} gave up` : '' });
 process.exit(failed.length ? 1 : 0);

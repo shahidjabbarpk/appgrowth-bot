@@ -17,10 +17,16 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: publish
   cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
 
 jobs:
   publish:
@@ -61,3 +67,16 @@ jobs:
       - name: Fail if a post failed
         if: steps.publish.outcome == 'failure'
         run: exit 1
+      - name: Save run ledger
+        if: always()
+        run: |
+          git checkout -q main 2>/dev/null || true
+          bash .github/scripts/commit-state.sh "runs: ${{ github.workflow }} [skip ci]" data/runs data/alerts
+      - name: Alert on failure
+        if: failure()
+        env:
+          TASK: publish
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node src/alerts/on-failure.js || curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -d chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="🚨 Workflow fail: ${{ github.workflow }} ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash .github/scripts/commit-state.sh "alerts: ${{ github.workflow }} failed [skip ci]" data/runs data/alerts || true

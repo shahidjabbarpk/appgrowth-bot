@@ -1,0 +1,58 @@
+name: watchdog
+
+# Compares config/tasks.yaml with today's run ledger and alerts instantly (Part D).
+#  11:00 + 19:00 UTC = 14:00 + 22:00 Riyadh: missing/failed tasks, low post queue
+#  20:00 UTC = 23:00 Riyadh: short nightly summary (done / failed / manual pending)
+on:
+  schedule:
+    - cron: '0 11 * * *'
+    - cron: '0 19 * * *'
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      nightly:
+        description: 'true = send the nightly summary instead'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Watchdog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCHED: ${{ github.event.schedule }}
+          NIGHTLY: ${{ inputs.nightly }}
+        run: |
+          if [ "$SCHED" = "0 20 * * *" ] || [ "$NIGHTLY" = "true" ]; then node src/watchdog.js --nightly; else node src/watchdog.js; fi
+      - name: Save run ledger
+        if: always()
+        run: bash .github/scripts/commit-state.sh "watchdog: state [skip ci]" data/runs data/alerts
+      - name: Alert on failure
+        if: failure()
+        env:
+          TASK: watchdog
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node src/alerts/on-failure.js || curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -d chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="🚨 Watchdog fail: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

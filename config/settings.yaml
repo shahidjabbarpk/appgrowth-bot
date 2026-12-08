@@ -73,3 +73,12 @@ calendar:
   - { date: "2026-12-18", name: "Qatar National Day", countries: [QA] }
   - { date: "2026-12-25", name: "Quaid-e-Azam Day", countries: [PK] }
   - { date: "2027-02-22", name: "Saudi Founding Day", countries: [SA] }
+
+# Watchdog (Part D): alerts for missing tasks start from this date (first day the ledger exists everywhere).
+watchdog:
+  start_date: "2026-12-09"
+  queue_hours: 72
+
+# Weekly maintenance: Claude ka fix PR khud merge ho? Sirf tab jab true ho AUR PR sirf src/, test/, config/ chhue
+# (settings.yaml badle ya test delete ho to kabhi auto-merge nahi). Default false = aap PR dekh kar merge karein.
+auto_merge_fixes: false

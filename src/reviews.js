@@ -16,6 +16,7 @@ import { log } from './lib/log.js';
 import { geminiJson } from './content/gemini.js';
 import { notify } from './notify/telegram.js';
 import { parseReview, fallbackThanks, replyProblems, replyPrompt, issueBody, draftFromIssue, complaintsText } from './lib/reviews.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({ options: { app: { type: 'string' }, 'dry-run': { type: 'boolean', default: false }, weekly: { type: 'boolean', default: false } } });
 const settings = loadSettings();
@@ -124,4 +125,5 @@ for (const app of apps) {
   if (weekly) await (dry ? (t) => log.info(t) : notify)(complaintsText(state.log, { app: app.name, sinceIso: new Date(Date.now() - 7 * 864e5).toISOString() }));
 }
 log.info(`Reviews done: ${JSON.stringify(stats)}${dry ? ' (DRY_RUN)' : ''}`);
+await record({ task: 'reviews', dry, status: stats.failed ? (stats.thanks + stats.posted + stats.drafts ? 'partial' : 'failed') : 'ok', counts: stats, error: stats.failed ? `${stats.failed} review reply fail` : '' });
 if (stats.failed) process.exit(1);

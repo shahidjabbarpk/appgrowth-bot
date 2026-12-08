@@ -14,10 +14,16 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: read
 
 concurrency:
   group: aso-research
   cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
 
 jobs:
   research:
@@ -30,6 +36,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      # Bot PRs do not trigger the ci workflow (GITHUB_TOKEN rule), so the checks run here, before the PR is made.
+      - name: Lint + tests
+        run: npm run lint && npm test
       - name: Research + PR per app
         env:
           APP: ${{ inputs.app }}
@@ -58,3 +67,16 @@ jobs:
             MSG="🔎 ASO report + nayi listing ($A, $MONTH) tayyar. Dekh kar Merge karein – merge = Play par publish: $URL" \
               node -e "import('./src/notify/telegram.js').then(m=>m.notify(process.env.MSG))"
           done
+      - name: Save run ledger
+        if: always()
+        run: |
+          git checkout -q main 2>/dev/null || true
+          bash .github/scripts/commit-state.sh "runs: ${{ github.workflow }} [skip ci]" data/runs data/alerts
+      - name: Alert on failure
+        if: failure()
+        env:
+          TASK: aso-research
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node src/alerts/on-failure.js || curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -d chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="🚨 Workflow fail: ${{ github.workflow }} ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash .github/scripts/commit-state.sh "alerts: ${{ github.workflow }} failed [skip ci]" data/runs data/alerts || true

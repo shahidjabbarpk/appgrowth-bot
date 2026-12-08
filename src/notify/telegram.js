@@ -1,6 +1,6 @@
 // Messages to the owner's private Telegram chat. Silent no-op if not configured.
 import { secret } from '../lib/env.js';
-import { log } from '../lib/log.js';
+import { log, redact } from '../lib/log.js';
 
 export async function notify(text) {
   const token = secret('TELEGRAM_BOT_TOKEN');
@@ -14,7 +14,7 @@ export async function notify(text) {
       const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ chat_id: chat, text: `🤖 AppGrowth Bot\n${text}`.slice(0, 4000), link_preview_options: { is_disabled: true } }),
+        body: JSON.stringify({ chat_id: chat, text: redact(`🤖 AppGrowth Bot\n${text}`).replace(/(access_token|key|token)=[^\s&]+/gi, '$1=***').slice(0, 4000), link_preview_options: { is_disabled: true } }),
         signal: AbortSignal.timeout(20000),
       });
       if (res.ok) return true;

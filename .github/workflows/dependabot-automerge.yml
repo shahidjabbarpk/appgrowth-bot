@@ -1,0 +1,35 @@
+name: dependabot-automerge
+
+# Runs only after the ci workflow finished GREEN on a Dependabot PR.
+# Patch/minor updates are squash-merged; major updates stay open for a human.
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge patch/minor only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          PR=$(gh pr list -R "$REPO" --head "$BRANCH" --json number -q '.[0].number')
+          [ -z "$PR" ] && { echo "no open PR"; exit 0; }
+          TITLE=$(gh pr view -R "$REPO" "$PR" --json title -q .title)
+          BODY=$(gh pr view -R "$REPO" "$PR" --json body -q .body)
+          # Dependabot writes "from X.Y.Z to A.B.C"; merge only when the major number is unchanged everywhere.
+          MAJOR_BUMP=$(printf '%s\n%s' "$TITLE" "$BODY" | grep -oE 'from v?[0-9]+(\.[0-9]+)* to v?[0-9]+' | awk '{gsub("v","",$2);gsub("v","",$4);split($2,a,".");if(a[1]!=$4)print "yes"}' | head -1)
+          if [ -n "$MAJOR_BUMP" ]; then echo "major update: leave for a human"; exit 0; fi
+          gh pr merge -R "$REPO" "$PR" --squash

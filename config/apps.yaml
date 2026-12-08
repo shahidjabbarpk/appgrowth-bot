@@ -43,6 +43,10 @@ apps:
       platforms: [telegram, facebook, threads]
       max_jobs_per_post: 8
       daily_max: { telegram: 8, facebook: 4, threads: 3 }
+      digest_platforms: [telegram, facebook]   # roz 20:00 PKT "aaj ki nayi naukriyan" (city-wise)
+      max_age_hours: 18          # GitHub scraper cron asal mein ~3 dafa/din chalta hai
+      known_blocked_sources: [ppsc, army, navy, paf]   # GitHub runners ko block karte hain (local feed bot chahiye)
+      backup_keep_days: 14
     aso:
       country: pk
       seeds: ["govt jobs", "sarkari naukri", "pakistan jobs", "ppsc jobs", "fpsc jobs", "army jobs", "nts test", "jobs alert"]

@@ -1,0 +1,153 @@
+name: weekly-maintenance
+
+# Friday 02:00 UTC (05:00 Riyadh) + manual. Full check of the bot; problems -> Issue + Telegram;
+# optional auto-fix PR by Claude Code when the CLAUDE_CODE_OAUTH_TOKEN secret exists.
+on:
+  schedule:
+    - cron: '0 2 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: weekly-maintenance
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      problems: ${{ steps.report.outputs.problems }}
+      week: ${{ steps.report.outputs.week }}
+      issue: ${{ steps.issue.outputs.url }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      THREADS_TOKEN_EXPIRES: ${{ secrets.THREADS_TOKEN_EXPIRES }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: CI suite (lint + tests + DRY_RUN smoke)
+        id: ci
+        continue-on-error: true
+        run: npm run ci
+      - name: npm audit
+        id: audit
+        continue-on-error: true
+        run: npm audit --audit-level=high
+      - name: Health check (tokens, Graph version, Gemini model, Play API)
+        continue-on-error: true
+        run: npm run check
+      - name: Weekly report
+        id: report
+        run: node src/maintenance.js --ci "${{ steps.ci.outcome }}" --audit "${{ steps.audit.outcome }}"
+      - name: Issue + Telegram alert (problems only)
+        id: issue
+        if: steps.report.outputs.problems != '0'
+        run: |
+          TITLE="Weekly bug report ${{ steps.report.outputs.week }}"
+          gh label create bug-report --color B60205 2>/dev/null || true
+          URL=$(gh issue list --state open --search "\"$TITLE\" in:title" --json url -q '.[0].url')
+          if [ -n "$URL" ]; then gh issue comment "$URL" --body-file out/weekly-report.md; else URL=$(gh issue create --title "$TITLE" --body-file out/weekly-report.md --label bug-report); fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          node -e "
+            import('./src/lib/alerts.js').then(async ({ alert }) => {
+              const j = JSON.parse(require('fs').readFileSync('out/weekly.json','utf8'));
+              await alert({ key: 'weekly-' + j.week, title: 'Weekly check: ' + j.problems.length + ' masle', app: 'bot', step: 'weekly-maintenance',
+                error: j.problems.slice(0, 3).join(' | '), fix: 'Issue dekhein; auto-fix PR aa raha hai ya /fix-bugs chalayen', link: '$URL' });
+            });"
+      - name: Save run ledger
+        if: always()
+        run: |
+          node -e "import('./src/lib/ledger.js').then(m=>m.record({task:'weekly-maintenance',status:'${{ steps.report.outputs.problems }}'==='0'?'ok':'partial',counts:{problems:Number('${{ steps.report.outputs.problems }}'||0)},notifyAlerts:false}))"
+          bash .github/scripts/commit-state.sh "weekly-maintenance: ledger [skip ci]" data/runs data/alerts
+      - name: Alert on failure
+        if: failure()
+        env:
+          TASK: weekly-maintenance
+        run: |
+          node src/alerts/on-failure.js || curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -d chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="🚨 Workflow fail: ${{ github.workflow }} ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  autofix:
+    needs: check
+    if: needs.check.outputs.problems != '0' && needs.check.outputs.problems != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      WEEK: ${{ needs.check.outputs.week }}
+      ISSUE: ${{ needs.check.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Claude Code auto-fix
+        id: claude
+        if: env.HAS_CLAUDE == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run *),Bash(npm test*),Bash(node *),Bash(git checkout *),Bash(git add *),Bash(git commit *),Bash(git push *),Bash(git diff*),Bash(git status*),Bash(gh issue view *),Bash(gh issue list *),Bash(gh run view *),Bash(gh pr create *)"
+          prompt: |
+            Follow .claude/commands/fix-bugs.md exactly, for the Issue ${{ needs.check.outputs.issue }} (week ${{ needs.check.outputs.week }}).
+            Branch name: fix/weekly-${{ needs.check.outputs.week }}. PR title: "fix: weekly ${{ needs.check.outputs.week }}".
+            Problems that need a human (token renewal, login, Meta permissions, empty queue waiting for Sunday's generator)
+            are NOT code bugs: do not change code for them, list them in the PR body for Shahid in Roman Urdu.
+            If nothing in the code needs fixing, do not open a PR.
+      - name: Check the fix PR, merge only if allowed
+        run: |
+          PR=$(gh pr list --head "fix/weekly-$WEEK" --state open --json number -q '.[0].number')
+          send() { curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode text="$1" > /dev/null; }
+          if [ -z "$PR" ]; then
+            if [ "$HAS_CLAUDE" != "true" ]; then why="CLAUDE_CODE_OAUTH_TOKEN secret nahi hai"; else why="auto-fix PR nahi bana"; fi
+            send "🛠 Weekly masle khud fix nahi huay ($why). Laptop par Claude Code mein /fix-bugs chalayen. Issue: $ISSUE"
+            exit 0
+          fi
+          URL=$(gh pr view "$PR" --json url -q .url)
+          # Bot PRs do not trigger ci, so run the full suite on the PR branch here.
+          git fetch origin "fix/weekly-$WEEK" && git checkout "fix/weekly-$WEEK"
+          if ! npm run ci; then send "❌ Fix PR ke tests fail: $URL — PR check karein"; exit 0; fi
+          FILES=$(gh api "repos/${{ github.repository }}/pulls/$PR/files" --paginate -q '[.[] | {path: .filename, status: .status}]')
+          ENABLED=$(node -e "import('./src/lib/config.js').then(m=>console.log(m.loadSettings().auto_merge_fixes===true))")
+          VERDICT=$(node -e "import('./src/lib/maintenance.js').then(m=>{const v=m.autoMergeAllowed(JSON.parse(process.argv[1]),{enabled:process.argv[2]==='true'});console.log(JSON.stringify(v))})" "$FILES" "$ENABLED")
+          if [ "$(echo "$VERDICT" | jq -r .ok)" = "true" ]; then
+            gh pr merge "$PR" --squash --delete-branch && send "✅ Weekly fix khud merge ho gaya: $URL"
+          else
+            send "👀 Weekly fix PR tayyar (tests green). PR check karein: $URL — auto-merge nahi: $(echo "$VERDICT" | jq -r .why)"
+          fi

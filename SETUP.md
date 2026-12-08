@@ -142,6 +142,9 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 | THREADS_TOKEN / THREADS_USER_ID | Threads API | Haan |
 | PLAY_SERVICE_ACCOUNT_JSON | Google Cloud JSON key | Haan |
 | LINKEDIN_TOKEN / LINKEDIN_AUTHOR_URN / LINKEDIN_TOKEN_EXPIRES | LinkedIn developers | Nahi |
+| HC_PING_KEY | healthchecks.io → project → Settings → Ping key | Nahi (dead-man switch) |
+| CLAUDE_CODE_OAUTH_TOKEN | laptop: `claude setup-token` | Nahi (weekly auto-fix) |
+| THREADS_TOKEN_EXPIRES | token banate waqt ki date + 60 din (YYYY-MM-DD) | Nahi (expiry warning) |
 
 ## Phase 3 — Publishing
 
@@ -179,3 +182,29 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 - PR dekh kar **Merge** = Play par publish (`aso-publish.yml`). Merge na karein to kuch nahi badlega. Purani listing `aso/<app>/history/` mein (rollback).
 - PakJobs: title lock hai (Shahid wala), disclaimer + official source links ka hissa hamesha waisa hi rehta hai (Play "Misleading Claims" fix).
 - Agar research ke baad listing Play Console mein haath se badli ho to publish khud ruk jata hai.
+
+## Alerts, watchdog, weekly check (Part C/D)
+
+Ye sab bina kisi naye secret ke bhi chalte hain (Telegram alerts, watchdog, weekly report). Neeche wale optional hain:
+
+### A. Healthchecks.io (free dead-man switch — agar GitHub hi chalna band kar de)
+1. https://healthchecks.io par free account (shahidjabbarpk Gmail) → project khud ban jata hai.
+2. **Integrations → Telegram** → apne bot/chat ko jodein (wo khud link deta hai). Is se "kaam nahi chala" ka alert seedha Telegram par.
+3. **Settings → Ping key → Create** → key copy → GitHub repo → Settings → Secrets → `HC_PING_KEY`.
+4. Bas. Har task pehli ping par khud check bana leta hai (period default 1 din, grace 1 ghanta — healthchecks.io par har check ka schedule baad mein theek kar sakte hain).
+Free plan: 20 checks — hamare ~17 tasks.
+
+### B. Claude Code auto-fix (weekly)
+1. Laptop terminal: `claude setup-token` → browser mein login → token copy.
+2. GitHub → Secrets → `CLAUDE_CODE_OAUTH_TOKEN`.
+3. Repo par Claude GitHub App ki zaroorat nahi (workflow apna GITHUB_TOKEN deta hai).
+Token na ho to weekly check Telegram par likhega: "Claude Code mein /fix-bugs chalayen" + Issue link.
+Fix PR khud merge sirf tab jab `config/settings.yaml → auto_merge_fixes: true` (default false).
+
+### C. FB/IG comments ke auto-reply (optional)
+Graph API Explorer mein Page token dobara banayen aur ye permissions bhi tick karein:
+`pages_read_user_content`, `pages_manage_engagement`, `instagram_manage_comments` → naya long-lived Page token →
+`META_PAGE_TOKEN` secret update. Tab tak bot sirf naye comments ki list Telegram par bhejta hai.
+
+### D. Threads token expiry
+`THREADS_TOKEN_EXPIRES` secret (jaise `2027-02-05`) do — weekly check 10 din pehle warn karega. Renew: `npm run refresh:threads`.

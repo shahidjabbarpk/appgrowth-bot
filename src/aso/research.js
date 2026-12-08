@@ -11,6 +11,7 @@ import { log } from '../lib/log.js';
 import { geminiJson } from '../content/gemini.js';
 import { playClient } from './play.js';
 import { splitFull, joinFull, listingProblems, rankingsCsv, previousRanks, reportMd } from '../lib/aso.js';
+import { record } from '../lib/ledger.js';
 
 const { values: args } = parseArgs({ options: { app: { type: 'string', default: 'pakjob' }, 'no-gemini': { type: 'boolean', default: false } } });
 const settings = loadSettings();
@@ -106,4 +107,5 @@ Return JSON: {"listings": {"<lang>": {"title": "...", "shortDescription": "...",
 const changed = Object.keys(current).filter((l) => JSON.stringify(current[l]) !== JSON.stringify(proposed[l]));
 writeFileSync(`${dir}/proposed.json`, JSON.stringify({ app: app.id, package: app.package_name, month, created_at: new Date().toISOString(), base: current, listings: proposed, changed }, null, 1) + '\n');
 writeFileSync(`${dir}/report-${month}.md`, reportMd({ app, month, ranks, prev, suggestions: [...suggestions], competitors: topComp, current, proposed, problems, extras }));
+await record({ task: 'aso-research', status: Object.keys(problems).length ? 'partial' : 'ok', counts: { scraper_requests: requests, changed: changed.length }, error: Object.keys(problems).length ? `policy check fail: ${Object.keys(problems).join(', ')}` : '' });
 log.info(`ASO ${app.id} ${month}: changed languages = ${changed.join(', ') || 'none'}; problems = ${JSON.stringify(problems)}`);

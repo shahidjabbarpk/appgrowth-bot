@@ -5,6 +5,7 @@ import { secret, playServiceAccount, isDryRun } from './lib/env.js';
 import { log, redact } from './lib/log.js';
 import { loadApps, loadSettings, liveApps, validateApps, validateSettings } from './lib/config.js';
 import { googleAccessToken } from './lib/google.js';
+import { record } from './lib/ledger.js';
 
 const configOnly = process.argv.includes('--config-only');
 const results = [];
@@ -129,7 +130,8 @@ log.info(failed ? `\n${failed} item(s) need attention. SETUP.md dekhein.` : '\nS
 mkdirSync('data', { recursive: true });
 writeFileSync('data/health.json', JSON.stringify({
   checked_at: new Date().toISOString(),
-  results: results.map(({ status, name }) => ({ status, name })),
+  results: results.map(({ status, name, detail }) => ({ status, name, detail })),
 }, null, 2) + '\n');
 
+if (!configOnly) await record({ task: 'health', status: failed ? 'failed' : 'ok', counts: { ok: results.filter((r) => r.status === 'ok').length, failed }, error: results.filter((r) => r.status === 'fail').map((r) => `${r.name}: ${r.detail || ''}`).join('; ').slice(0, 400) });
 process.exit(failed ? 1 : 0);

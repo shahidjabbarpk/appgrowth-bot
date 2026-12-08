@@ -1,0 +1,74 @@
+name: daily-tasks
+
+# PakJob daily tasks (Part A). Times in UTC (Riyadh = UTC+3, Pakistan = UTC+5).
+#  05:00 UTC (10:00 PKT): backup, app-update announcement, manual reminders, own-post comments
+#  15:30 UTC (20:30 PKT): "aaj ki nayi naukriyan" city-wise digest
+on:
+  schedule:
+    - cron: '0 5 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'morning | digest | one of: backup app-update manual comments feed-check'
+        required: false
+        default: morning
+      dry_run:
+        description: 'true = only log (blank = repo variable)'
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-tasks
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+  HC_PING_KEY: ${{ secrets.HC_PING_KEY }}
+  DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'true' }}
+  META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+  META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+  IG_USER_ID: ${{ secrets.IG_USER_ID }}
+  THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+  THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+  PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Run tasks
+        id: run
+        env:
+          SCHED: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$SCHED" = "30 15 * * *" ] || [ "$MODE" = "digest" ]; then LIST="digest"
+          elif [ -z "$MODE" ] || [ "$MODE" = "morning" ]; then LIST="backup app-update manual comments"
+          else LIST="$MODE"; fi
+          rc=0
+          for m in $LIST; do node src/daily-tasks.js "$m" || rc=1; done
+          exit $rc
+      - name: Save state + run ledger
+        if: always()
+        run: bash .github/scripts/commit-state.sh "daily-tasks: state [skip ci]" data/backups data/app-update data/runs data/alerts
+      - name: Alert on failure
+        if: failure()
+        env:
+          TASK: daily-tasks
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node src/alerts/on-failure.js || curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -d chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="🚨 Workflow fail: ${{ github.workflow }} ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          bash .github/scripts/commit-state.sh "alerts: ${{ github.workflow }} failed [skip ci]" data/runs data/alerts || true

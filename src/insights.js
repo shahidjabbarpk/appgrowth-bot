@@ -9,6 +9,7 @@ import { log } from './lib/log.js';
 import { fetchJson } from './lib/http.js';
 import { postsToMeasure, fromFacebook, fromInstagram, fromThreads, score, mergeCsv, summarize, reportText } from './lib/insights.js';
 import { notify } from './notify/telegram.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({ options: { days: { type: 'string', default: '7' }, 'no-notify': { type: 'boolean', default: false } } });
 const settings = loadSettings();
@@ -60,3 +61,4 @@ writeFileSync(sumFile, JSON.stringify({ ...old, ...summary }, null, 1) + '\n');
 const text = reportText(summary, args.days) + (errors ? `\n⚠️ ${errors} post(s) ke numbers nahi mile (log dekhein).` : '') + (rows.length ? '' : '\n(Is hafte measure karne ke liye koi post nahi mili.)');
 log.info(text);
 if (!args['no-notify']) await notify(text);
+await record({ task: 'insights', status: errors && !rows.length ? 'failed' : errors ? 'partial' : 'ok', counts: { posts: rows.length, errors }, error: errors ? `${errors} post(s) ke numbers nahi mile` : '' });

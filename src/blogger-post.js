@@ -11,6 +11,7 @@ import { fetchJson } from './lib/http.js';
 import { roundupPost, checkGuide, guidePrompt, cta, DISCLAIMER, localDay } from './lib/blogger.js';
 import { geminiJson } from './content/gemini.js';
 import { notify } from './notify/telegram.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({ options: { app: { type: 'string' }, kind: { type: 'string' }, 'dry-run': { type: 'boolean', default: false } } });
 const dry = args['dry-run'] || isDryRun(loadSettings());
@@ -79,7 +80,7 @@ for (const app of apps) {
   } catch (e) {
     failed = true;
     log.error(`[${app.id}] Blogger ${kind} failed: ${e.message}`);
-    await notify(`⚠️ Blogger (${app.id}) ${kind} failed: ${e.message.slice(0, 300)}`);
   }
 }
+await record({ task: 'blogger', dry, status: failed ? 'failed' : 'ok', error: failed ? 'Blogger post fail (log dekhein)' : '' });
 if (failed) process.exit(1);

@@ -10,7 +10,7 @@ export class ApiError extends Error {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function fetchJson(url, opts = {}, { retries = 3, timeoutMs = 60000, label = 'api' } = {}) {
+export async function fetchJson(url, opts = {}, { retries = 3, timeoutMs = 60000, label = 'api', backoffMs = 5000 } = {}) {
   let last;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -28,7 +28,7 @@ export async function fetchJson(url, opts = {}, { retries = 3, timeoutMs = 60000
       if (e instanceof ApiError && !e.retryable) throw e;
       last = e instanceof ApiError ? e : new ApiError(`${label}: ${e.message}`, { retryable: true });
     }
-    if (attempt < retries) await sleep(attempt * 5000);
+    if (attempt < retries) await sleep(attempt * backoffMs);
   }
   throw last;
 }

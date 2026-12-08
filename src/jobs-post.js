@@ -9,13 +9,14 @@ import { isDryRun } from './lib/env.js';
 import { log } from './lib/log.js';
 import { pickJobs, jobsText, jobsLink, dayAt } from './lib/jobs.js';
 import { PUBLISHERS } from './publishers/index.js';
-import { notify } from './notify/telegram.js';
+import { record } from './lib/ledger.js';
 
 const { values: args } = parseArgs({ options: { app: { type: 'string' }, 'dry-run': { type: 'boolean', default: false } } });
 const settings = loadSettings();
 const dry = args['dry-run'] || isDryRun(settings);
 const apps = loadApps().filter((a) => a.jobs_feed && (args.app ? a.id === args.app : a.status === 'live'));
 let failures = 0;
+const errors = [];
 
 for (const app of apps) {
   const cfg = app.jobs_feed;
@@ -58,10 +59,13 @@ for (const app of apps) {
           st.reminded.push(...sel.remind.map((j) => j.id));
           state.log.push({ day: today, platform, kind, remote_id: r.remote_id, url: r.url, posted_at: new Date().toISOString() });
           log.info(`✅ [${app.id}/${platform}] ${sel.fresh.length} new + ${sel.remind.length} reminders ${r.url || r.remote_id}`);
+          state[platform] = st;
+          mkdirSync('data/jobs-state', { recursive: true });
+          writeFileSync(file, JSON.stringify(state) + '\n'); // save at once: a later crash must not re-post
         } catch (e) {
           failures++;
+          errors.push(`${app.id}/${platform}: ${e.message}`);
           log.error(`❌ [${app.id}/${platform}] ${e.message}`);
-          await notify(`❌ New-jobs post failed (${app.id}/${platform}): ${e.message}`);
         }
       }
     }
@@ -76,4 +80,5 @@ for (const app of apps) {
   }
 }
 
+await record({ task: 'jobs-post', dry, status: failures ? 'partial' : 'ok', counts: { failures }, error: errors.join('; ').slice(0, 400) });
 process.exit(failures ? 1 : 0);
