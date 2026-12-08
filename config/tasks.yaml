@@ -1,6 +1,7 @@
 # Every expected task (watchdog.yml compares this with data/runs/<Riyadh date>/<id>.json).
 # Times are Asia/Riyadh (UTC+3). due_by = by this time the task should have a run today
 # (cron time + ~1h, because GitHub sometimes starts scheduled runs late).
+# start_date: optional per task, no "missing" alert before it (default settings.watchdog.start_date).
 # every: daily | weekly (days: 0=Sun..6=Sat) | monthly (dom). manual: true = done by hand (reminder only).
 # external: run of another repo's workflow, read from the GitHub API (read-only).
 tasks:
@@ -34,3 +35,6 @@ tasks:
   - { id: whatsapp-channel, title: "WhatsApp Channel post (haath se)", app: pakjob, every: daily, manual: true }
   - { id: pinterest, title: "Pinterest pin (haath se)", app: pakjob, every: daily, manual: true }
   - { id: quora, title: "Quora jawab (haath se, max 1-3)", app: pakjob, every: daily, manual: true }
+
+  # TEMP alert proof (2026-12-08) — remove after the test
+  - { id: alert-test-missing, title: "TEST: jaan boojh kar missing kaam (abhi hata diya jayega)", every: daily, due_by: "00:01", start_date: "2026-12-08", workflow: none.yml }

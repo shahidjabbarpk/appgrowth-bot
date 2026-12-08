@@ -43,7 +43,11 @@ if (args.nightly) {
 }
 
 const wd = loadSettings().watchdog || {};
-const problems = checkTasks(tasks.filter((t) => !t.manual), ledger, now).filter((p) => p.kind !== 'missing' || !wd.start_date || today >= wd.start_date);
+const problems = checkTasks(tasks.filter((t) => !t.manual), ledger, now).filter((p) => {
+  // a task may have its own start_date (newly added tasks): no "missing" alert before it
+  const start = tasks.find((t) => t.id === p.id)?.start_date || wd.start_date;
+  return p.kind !== 'missing' || !start || today >= start;
+});
 for (const p of problems) {
   await alert({ key: `watchdog-${p.id}`, title: p.kind === 'missing' ? `Aaj ye kaam nahi hua: ${p.title}` : `Ye kaam fail hai: ${p.title}`, app: p.app, error: p.note || `${p.kind} (due ${p.due_by} Riyadh, ab ${riyadhHHMM(now)})`, fix: p.kind === 'missing' ? `Actions mein "${p.workflow}" ka run dekhein; schedule band to nahi? Manual Run bhi kar sakte hain.` : 'Run ka log kholein (link upar ledger mein).' }, { send });
 }
