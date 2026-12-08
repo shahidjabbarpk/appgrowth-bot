@@ -1,0 +1,42 @@
+{
+ "handled": {
+  "8084d1a8-633d-4819-ae1d-aa6885fbf646": {
+   "stars": 5,
+   "status": "replied",
+   "at": "2026-12-08T03:01:01.544Z"
+  },
+  "c71fe128-87a1-4726-b948-206e0fab7139": {
+   "stars": 5,
+   "status": "replied",
+   "at": "2026-12-08T03:01:01.544Z"
+  },
+  "36bd0c1a-b001-4273-ad98-a0c20c3add07": {
+   "stars": 5,
+   "status": "replied",
+   "at": "2026-12-08T03:01:01.544Z"
+  }
+ },
+ "log": [
+  {
+   "id": "8084d1a8-633d-4819-ae1d-aa6885fbf646",
+   "stars": 5,
+   "topic": "usability praise",
+   "text": "Very convenient and useful app. Easy to use and covers all types of jobs. best for Pakistanis who needs job",
+   "at": "2026-12-04T06:25:51.000Z"
+  },
+  {
+   "id": "c71fe128-87a1-4726-b948-206e0fab7139",
+   "stars": 5,
+   "topic": "govt jobs praise",
+   "text": "⭐⭐⭐⭐⭐ Excellent App for Finding Government Jobs in Pakistan! I really appreciate the effort behind this application. It provides a convenient and user-friendly way for job seekers to explore governmen",
+   "at": "2026-12-03T21:43:08.000Z"
+  },
+  {
+   "id": "36bd0c1a-b001-4273-ad98-a0c20c3add07",
+   "stars": 5,
+   "topic": "job success",
+   "text": "Thanks for providing me eassy way to find job I have got job by using this app",
+   "at": "2026-12-03T21:17:35.000Z"
+  }
+ ]
+}
