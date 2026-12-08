@@ -34,7 +34,7 @@ platforms:
 posting_slots: ["09:00", "13:00", "19:00", "21:00"]
 
 api:
-  meta_graph_version: v24.0
+  meta_graph_version: v27.0
   threads_version: v1.0
   linkedin_version: "202511"
   publish_retries: 3
