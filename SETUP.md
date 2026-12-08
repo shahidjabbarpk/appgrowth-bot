@@ -164,3 +164,11 @@ Check: Access Token Debugger mein Page token daalein → *Expires* = **Never** h
 - `insights.yml` har Itwar 09:00 PK: FB/IG/Threads posts ke numbers (reach, views, likes, comments, shares, saves, clicks) → `data/insights.csv` + `data/insights-summary.json` (agle hafte ki posts isi se seekhti hain) + Telegram report. Telegram channel ke stats Bot API nahi deta.
 - `health.yml` roz: pichle 24 ghante ka Telegram summary (posted / failed / missed, new-jobs posts, Blogger).
 - Errors foran Telegram par aate hain (publish, jobs-post, blogger).
+
+## Phase 5 – Play reviews (auto)
+
+- `reviews.yml` roz 10:30 PK. 4–5★: khud shukriya (reviewer ki zabaan mein). 1–3★: GitHub Issue mein draft (label `review-reply`).
+- Approve: issue par label **approved** lagayein (ya comment `/approve`) → chand minute mein reply Play par post, issue band. Text badalna ho to issue body mein `<!--reply-->` ke beech edit karein. Skip: issue close kar dein.
+- Har reply: max 350 chars, rating mangna mana, inaam mana, link mana; 1–3★ mein support email lazmi.
+- Repo public hai: issue mein reviewer ka naam nahi daala jata.
+- Somvar: hafte ki shikayaton ka khulasa Telegram par.

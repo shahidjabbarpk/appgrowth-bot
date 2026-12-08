@@ -1,0 +1,63 @@
+name: reviews
+
+# Daily 10:30 Pakistan (05:30 UTC): reply to new Google Play reviews (official API).
+# 4-5 stars auto thank-you; 1-3 stars -> GitHub Issue draft, posted after label "approved"
+# or a "/approve" comment. Mondays: weekly complaints summary on Telegram.
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = only log, false = really reply (blank = repo variable)'
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reviews
+  cancel-in-progress: false
+
+jobs:
+  reviews:
+    # On issue events only run for the approval label, so approving posts the reply within minutes.
+    if: github.event_name != 'issues' || github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Reply to reviews
+        id: run
+        continue-on-error: true
+        run: node src/reviews.js $([ "$EVENT" = schedule ] && [ "$(date -u +%u)" = 1 ] && echo --weekly)
+        env:
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'true' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Commit state
+        run: |
+          git config user.name "appgrowth-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/reviews-state
+          git add -A data/reviews-state
+          git diff --cached --quiet && exit 0
+          git commit -m "reviews: update state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Fail if something failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

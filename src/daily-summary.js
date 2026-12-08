@@ -14,6 +14,7 @@ const text = dailySummaryText({
   batches: [...readDir('content/queue'), ...readDir('content/posted')].map(([, b]) => b),
   jobsStates: Object.fromEntries(readDir('data/jobs-state')),
   bloggerStates: Object.fromEntries(readDir('data/blogger-state')),
+  reviewsStates: Object.fromEntries(readDir('data/reviews-state')),
   threadsExpires: process.env.THREADS_TOKEN_EXPIRES || '',
 });
 log.info(text);

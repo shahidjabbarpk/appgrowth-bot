@@ -1,5 +1,5 @@
 // Builds the daily Telegram summary text (pure, testable).
-export function dailySummaryText({ now = new Date(), batches = [], jobsStates = {}, bloggerStates = {}, threadsExpires = '' }) {
+export function dailySummaryText({ now = new Date(), batches = [], jobsStates = {}, bloggerStates = {}, reviewsStates = {}, threadsExpires = '' }) {
   const since = new Date(now.getTime() - 864e5).toISOString();
   const lines = ['🗓 AppGrowth – last 24h'];
   const counts = {};
@@ -25,6 +25,11 @@ export function dailySummaryText({ now = new Date(), batches = [], jobsStates = 
   const blog = [];
   for (const st of Object.values(bloggerStates)) for (const p of st.posts || []) if (p.day >= since.slice(0, 10)) blog.push(`${p.kind}: ${p.title}`);
   lines.push(blog.length ? `Blogger: ${blog.join(' | ')}` : 'Blogger: none');
+
+  const rv = { replied: 0, pending: 0 };
+  for (const st of Object.values(reviewsStates)) for (const h of Object.values(st.handled || {})) if (h.at >= since && rv[h.status] !== undefined) rv[h.status]++;
+  const waiting = Object.values(reviewsStates).reduce((a, st) => a + Object.values(st.handled || {}).filter((h) => h.status === 'pending').length, 0);
+  lines.push(`Play reviews: ${rv.replied} replied, ${rv.pending} new drafts${waiting ? ` (${waiting} waiting for approval in GitHub Issues)` : ''}`);
 
   if (threadsExpires) {
     const days = Math.floor((new Date(threadsExpires) - now) / 864e5);

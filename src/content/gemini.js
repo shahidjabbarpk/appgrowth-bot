@@ -18,6 +18,8 @@ export async function geminiJson(prompt) {
         return await geminiOnce(prompt, model);
       } catch (e) {
         last = e;
+        // Free-tier quotas are per model: on a daily quota error go straight to the next model.
+        if (e instanceof QuotaError) { console.warn(`Gemini ${model} quota exceeded, trying next model`); break; }
         if (!e.retryable) throw e;
         if (attempt < 2) {
           const wait = [30, 90][attempt] * 1000;
@@ -26,7 +28,7 @@ export async function geminiJson(prompt) {
         }
       }
     }
-    console.warn(`Gemini ${model} still busy, trying next model`);
+    if (!(last instanceof QuotaError)) console.warn(`Gemini ${model} still busy, trying next model`);
   }
   throw last;
 }
