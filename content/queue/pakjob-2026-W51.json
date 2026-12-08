@@ -1,0 +1,679 @@
+{
+  "app": "pakjob",
+  "week": "2026-W51",
+  "week_start": "2026-12-14",
+  "generated_at": "2026-12-08T00:24:39.328Z",
+  "source": "gemini",
+  "plan": {
+    "facebook": 7,
+    "instagram": 4,
+    "threads": 5,
+    "telegram": 10
+  },
+  "posts": [
+    {
+      "id": "pakjob-2026-W51-telegram-01",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2026-12-14T09:00:00+03:00",
+      "caption": "وفاقی اور صوبائی محکموں کی نوکریاں ایک جگہ۔\nPakJobs Daily پر NJP، Army، Navy، PPSC، FPSC اور KPPSC کے سرکاری اشتہارات آفیشل ذرائع سے حاصل کر کے فراہم کیے جاتے ہیں تاکہ آپ باخبر رہ سکیں۔",
+      "hashtags": [
+        "#GovtJobs",
+        "#PakistanJobs",
+        "#PPSC",
+        "#FPSC"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "آفیشل نوکریوں کے اعلانات",
+      "image_sub": "PPSC، FPSC اور دیگر محکمے",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-14-pakjob-2026-W51-telegram-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-01",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2026-12-14T13:00:00+03:00",
+      "caption": "کیا آپ PPSC یا FPSC کے ٹیسٹ کی تیاری کر رہے ہیں؟\nPakJobs Daily میں موجود Exam Center کی مدد سے آپ متعلقہ مضامین کے سوالات حل کر سکتے ہیں۔ اپنی تیاری کا جائزہ لیں اور امتحانات کے لیے خود کو تیار رکھیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC",
+        "#ExamPrep"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "امتحان کی بہتر تیاری",
+      "image_sub": "ایپ میں پریکٹس ٹیسٹ حل کریں",
+      "screenshots": [
+        "ur/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-14-pakjob-2026-W51-facebook-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-instagram-01",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "carousel",
+      "language": "en",
+      "scheduled_at": "2026-12-14T19:00:00+03:00",
+      "caption": "Searching for government and private jobs in Pakistan without missing deadlines? 🎯\n\nSwipe through to see how PakJobs Daily helps you discover official job alerts, filter by your city, and save posts to keep track of closing dates.\n\nExplore available opportunities today. Link in bio!",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#JobsInPakistan",
+        "#CareerPK",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "carousel",
+      "image_text": "Simplify Your Job Search",
+      "image_sub": "Step-by-step guide to finding jobs",
+      "screenshots": [
+        "en/01-home.jpg",
+        "en/03-all-jobs.jpg",
+        "en/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-14-pakjob-2026-W51-instagram-01-1.jpg",
+        "content/images/2026-12-14-pakjob-2026-W51-instagram-01-2.jpg",
+        "content/images/2026-12-14-pakjob-2026-W51-instagram-01-3.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-threads-01",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "question",
+      "language": "ur",
+      "scheduled_at": "2026-12-14T21:00:00+03:00",
+      "caption": "آپ اس وقت کس محکمے یا شعبے میں نوکری تلاش کر رہے ہیں؟ کمنٹس میں بتائیں!",
+      "hashtags": [
+        "#PakistanJobs",
+        "#Naukri",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "آپ کس شعبے میں نوکری ڈھونڈ رہے ہیں؟",
+      "image_sub": "کمنٹس میں ضرور بتائیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-14-pakjob-2026-W51-threads-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-02",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "update",
+      "language": "en",
+      "scheduled_at": "2026-12-15T09:00:00+03:00",
+      "caption": "App Improvement Reminder:\nPlease make sure your PakJobs Daily app is updated to the latest version for smooth navigation and prompt job notifications.",
+      "hashtags": [
+        "#PakJobsDaily",
+        "#AppUpdate",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "update",
+      "image_text": "Keep Your App Updated",
+      "image_sub": "For smooth alerts and performance",
+      "screenshots": [
+        "en/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-15-pakjob-2026-W51-telegram-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-02",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "problem_solution",
+      "language": "en",
+      "scheduled_at": "2026-12-15T13:00:00+03:00",
+      "caption": "Missing an application deadline can be frustrating when searching for a job.\nPakJobs Daily lets you save job listings directly in the app so you can review deadlines and requirements before the closing date.\nDownload the app and keep your search organized.",
+      "hashtags": [
+        "#JobsInPakistan",
+        "#GovtJobs",
+        "#CareerAdvice",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "Track Job Deadlines",
+      "image_sub": "Save listings and check closing dates",
+      "screenshots": [
+        "en/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-15-pakjob-2026-W51-facebook-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-03",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "problem_solution",
+      "language": "ur",
+      "scheduled_at": "2026-12-15T13:00:00+03:00",
+      "caption": "ہر محکمے کی ویب سائٹ الگ سے چیک کرنے میں وقت ضائع ہوتا ہے۔\nPakJobs Daily میں سرکاری اور پرائیویٹ ملازمتوں کے اشتہارات ایک ہی جگہ دیکھیں اور وقت کی بچت کریں۔",
+      "hashtags": [
+        "#Naukri",
+        "#PakistanJobs",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "تمام نوکریاں ایک پلیٹ فارم پر",
+      "image_sub": "وقت بچائیں اور باخبر رہیں",
+      "screenshots": [
+        "ur/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-15-pakjob-2026-W51-telegram-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-threads-02",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "how_to",
+      "language": "en",
+      "scheduled_at": "2026-12-15T21:00:00+03:00",
+      "caption": "Tip: Use city and category filters in PakJobs Daily to view only the jobs matching your location and qualification. Saves time every day!",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#JobSearch"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "Filter by Your City",
+      "image_sub": "Find relevant jobs faster",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-15-pakjob-2026-W51-threads-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-04",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2026-12-16T09:00:00+03:00",
+      "caption": "Preparing for competitive exams?\nUse the Exam Center feature inside PakJobs Daily to practice with mock tests for government testing agencies like PPSC, FPSC, and KPPSC.",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#KPPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Test Preparation Made Simple",
+      "image_sub": "Practice with mock tests in-app",
+      "screenshots": [
+        "en/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-16-pakjob-2026-W51-telegram-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-03",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2026-12-16T13:00:00+03:00",
+      "caption": "اپنی پسند کی نوکریوں کے لیے بروقت الرٹس حاصل کرنا آسان ہے۔\nPakJobs Daily میں نوٹیفکیشن الرٹس آن رکھیں تاکہ جب بھی کوئی نیا سرکاری یا نجی اشتہار شائع ہو، آپ کو فوراً اطلاع مل جائے۔",
+      "hashtags": [
+        "#JobsInPakistan",
+        "#GovtJobs",
+        "#Naukri",
+        "#PakJobsDaily"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "جاب الرٹس کیسے حاصل کریں؟",
+      "image_sub": "نوٹیفکیشن آن رکھیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-16-pakjob-2026-W51-facebook-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-instagram-02",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2026-12-16T19:00:00+03:00",
+      "caption": "کیا آپ صرف اپنے شہر میں نوکری تلاش کر رہے ہیں؟ 📍\n\nPakJobs Daily کے سٹی اور کیٹیگری فلٹرز استعمال کریں اور صرف وہی جابز دیکھیں جو آپ کی تعلیم اور شہر سے مطابقت رکھتی ہوں۔\n\nمزید تفصیلات کے لیے لنک بائیو میں ملاحظہ کریں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#JobsInPakistan",
+        "#Naukri",
+        "#Lahore",
+        "#Karachi"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "شہر اور کیٹیگری فلٹرز",
+      "image_sub": "اپنے علاقے کی نوکریاں تلاش کریں",
+      "screenshots": [
+        "ur/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-16-pakjob-2026-W51-instagram-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-05",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2026-12-17T09:00:00+03:00",
+      "caption": "درخواست دینے کا آسان طریقہ:\n1. ایپ میں جاب اشتہار کھولیں۔\n2. آخری تاریخ اور اہلیت کا معیار چیک کریں۔\n3. نوکری کو سیو کریں تاکہ وقت پر اپلائی کرنا یاد رہے۔",
+      "hashtags": [
+        "#Naukri",
+        "#PakistanJobs",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "آخری تاریخ چیک کریں",
+      "image_sub": "درخواست وقت پر جمع کروائیں",
+      "screenshots": [
+        "ur/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-17-pakjob-2026-W51-telegram-05.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-04",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "question",
+      "language": "en",
+      "scheduled_at": "2026-12-17T13:00:00+03:00",
+      "caption": "Which testing service exam are you currently preparing for—PPSC, FPSC, or KPPSC?\nLet us know in the comments below, and practice your subjects using the app's Exam Center!",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#KPPSC",
+        "#PakistanJobs",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "Which Exam Are You Preparing For?",
+      "image_sub": "Share your target in the comments",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-17-pakjob-2026-W51-facebook-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-06",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "question",
+      "language": "en",
+      "scheduled_at": "2026-12-17T13:00:00+03:00",
+      "caption": "Looking for opportunities in the public or private sector?\nTell us what field you are looking to enter, and make sure your category filters are active inside PakJobs Daily!",
+      "hashtags": [
+        "#JobsInPakistan",
+        "#PakistanJobs",
+        "#CareerPK"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "Public or Private Sector?",
+      "image_sub": "What are you searching for?",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-17-pakjob-2026-W51-telegram-06.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-threads-03",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2026-12-17T21:00:00+03:00",
+      "caption": "کوئی اہم نوکری نظر آئے تو اسے PakJobs Daily میں سیو کر لیں تاکہ آخری تاریخ سے پہلے اپلائی کرنا یاد رہے۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "نوکریاں محفوظ کریں",
+      "image_sub": "آخری تاریخ ہمیشہ یاد رکھیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-17-pakjob-2026-W51-threads-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-07",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "update",
+      "language": "ur",
+      "scheduled_at": "2026-12-18T09:00:00+03:00",
+      "caption": "ایپ اپڈیٹ کی یاد دہانی:\nبہترین کارکردگی اور بروقت جاب الرٹس حاصل کرنے کے لیے اپنی PakJobs Daily ایپ کو اپ ڈیٹ رکھیں۔",
+      "hashtags": [
+        "#PakJobsDaily",
+        "#PakistanJobs",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "update",
+      "image_text": "ایپ اپ ٹو ڈیٹ رکھیں",
+      "image_sub": "بروقت الرٹس حاصل کریں",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-18-pakjob-2026-W51-telegram-07.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-05",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "carousel",
+      "language": "ur",
+      "scheduled_at": "2026-12-18T13:00:00+03:00",
+      "caption": "نوکری کی تلاش سے لے کر ٹیسٹ کی تیاری تک کا آسان حل۔\nتصاویر دیکھیں اور جانیں کہ PakJobs Daily کس طرح سرکاری ذرائع سے نوکریاں تلاش کرنے اور Exam Center میں تیاری کرنے میں مدد دیتی ہے۔\nآج ہی ایپ ایکسپلور کریں اور اپنے کیریئر کے لیے باخبر رہیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#Naukri",
+        "#PPSC",
+        "#FPSC"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "carousel",
+      "image_text": "نوکری اور ٹیسٹ کی تیاری",
+      "image_sub": "پاک جابز ڈیلی کے اہم فیچرز",
+      "screenshots": [
+        "ur/01-home.jpg",
+        "ur/03-all-jobs.jpg",
+        "ur/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-18-pakjob-2026-W51-facebook-05-1.jpg",
+        "content/images/2026-12-18-pakjob-2026-W51-facebook-05-2.jpg",
+        "content/images/2026-12-18-pakjob-2026-W51-facebook-05-3.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-instagram-03",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "problem_solution",
+      "language": "en",
+      "scheduled_at": "2026-12-18T19:00:00+03:00",
+      "caption": "Overwhelmed by job listings that don't match your qualification? 📑\n\nPakJobs Daily offers targeted category and city filters so you only see opportunities that matter to your career path. Official govt updates and private listings in one place.\n\nStart browsing smartly today. Link in bio!",
+      "hashtags": [
+        "#JobsInPakistan",
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#CareerGoals"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "Find Jobs That Fit You",
+      "image_sub": "Filter by category and qualification",
+      "screenshots": [
+        "en/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-18-pakjob-2026-W51-instagram-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-threads-04",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "question",
+      "language": "en",
+      "scheduled_at": "2026-12-18T21:00:00+03:00",
+      "caption": "What is your preferred job location in Pakistan: your hometown or big cities like Islamabad, Lahore, and Karachi?",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#CareerPK"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "Where Do You Want to Work?",
+      "image_sub": "Share your preference below",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-18-pakjob-2026-W51-threads-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-08",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "how_to",
+      "language": "en",
+      "scheduled_at": "2026-12-19T09:00:00+03:00",
+      "caption": "Quick Tip:\nWhenever you come across an interesting job advertisement, tap the save icon to store it. Check the closing date regularly to finish your documentation and apply on time.",
+      "hashtags": [
+        "#JobsInPakistan",
+        "#GovtJobs",
+        "#CareerTips"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "Never Miss a Closing Date",
+      "image_sub": "Save listings to view later",
+      "screenshots": [
+        "en/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-19-pakjob-2026-W51-telegram-08.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-06",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2026-12-19T13:00:00+03:00",
+      "caption": "Searching for reliable public sector openings?\nPakJobs Daily gathers job alerts directly from official sources like NJP, Army, Navy, PPSC, FPSC, and KPPSC.\nStay informed with timely notifications on your phone.",
+      "hashtags": [
+        "#GovtJobs",
+        "#PakistanJobs",
+        "#PPSC",
+        "#FPSC",
+        "#JobsInPakistan"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Official Job Notices",
+      "image_sub": "PPSC, FPSC, NJP and more",
+      "screenshots": [
+        "en/02-home-latest.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-19-pakjob-2026-W51-facebook-06.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-09",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2026-12-19T13:00:00+03:00",
+      "caption": "اپنے شہر کے مطابق نوکریاں دیکھیں۔\nPakJobs Daily میں سٹی فلٹر منتخب کر کے لاہور، کراچی، اسلام آباد، پشاور، کوئٹہ اور دیگر شہروں کی اسامیاں باآسانی تلاش کریں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#Naukri",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "اپنے شہر میں ملازمت",
+      "image_sub": "سٹی فلٹر کے ذریعے تلاش کریں",
+      "screenshots": [
+        "ur/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-19-pakjob-2026-W51-telegram-09.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-threads-05",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2026-12-19T21:00:00+03:00",
+      "caption": "ٹیسٹ کی تیاری: PakJobs Daily کے Exam Center میں جائیں، مطلوبہ مضمون منتخب کریں اور پریکٹس ٹیسٹ حل کر کے تیاری بہتر بنائیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#PPSC",
+        "#FPSC",
+        "#ExamPrep"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "ٹیسٹ کی تیاری کا طریقہ",
+      "image_sub": "ایپ میں باقاعدہ مشق کریں",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-19-pakjob-2026-W51-threads-05.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-telegram-10",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "problem_solution",
+      "language": "en",
+      "scheduled_at": "2026-12-20T09:00:00+03:00",
+      "caption": "Looking for quality practice tests for government job exams?\nPakJobs Daily offers a built-in Exam Center designed to help you prepare systematically for competitive assessments.",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#PakistanJobs",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Built-in Exam Center",
+      "image_sub": "Practice mock tests anytime",
+      "screenshots": [
+        "en/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-20-pakjob-2026-W51-telegram-10.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-facebook-07",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "problem_solution",
+      "language": "ur",
+      "scheduled_at": "2026-12-20T13:00:00+03:00",
+      "caption": "اکثر آخری تاریخ گزر جانے کے بعد نوکری کا پتہ چلتا ہے؟\nPakJobs Daily کی نوٹیفکیشن الرٹس کے ذریعے آپ کو نئے اشتہارات بروقت موصول ہوتے ہیں۔\nآج ہی ایپ چیک کریں اور اپنی فیلڈ کی نئی نوکریوں پر نظر رکھیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#Naukri",
+        "#JobsInPakistan"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "بروقت جاب نوٹیفکیشنز",
+      "image_sub": "وقت پر باخبر رہیں",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2026-12-20-pakjob-2026-W51-facebook-07.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2026-W51-instagram-04",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "question",
+      "language": "ur",
+      "scheduled_at": "2026-12-20T19:00:00+03:00",
+      "caption": "نوکری کی تلاش میں آپ کو سب سے زیادہ کون سا مرحلہ مشکل لگتا ہے؟ 🔍\n\n1. مناسب نوکری تلاش کرنا\n2. آخری تاریخ سے پہلے اپلائی کرنا\n3. ٹیسٹ کی تیاری کرنا\n\nکمنٹس میں اپنا جواب بتائیں! مزید تفصیلات کے لیے لنک بائیو میں دیکھیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#Naukri",
+        "#PPSC",
+        "#CareerPK"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "تلاش میں سب سے بڑا چیلنج؟",
+      "image_sub": "کمنٹس میں اپنی رائے دیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2026-12-20-pakjob-2026-W51-instagram-04.jpg"
+      ],
+      "status": "scheduled"
+    }
+  ]
+}
