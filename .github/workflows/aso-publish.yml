@@ -52,7 +52,7 @@ jobs:
           git add -A aso
           git diff --cached --quiet && exit 0
           git commit -m "aso: published listing + history [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          for _ in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
           exit 1
       - name: Save run ledger
         if: always()

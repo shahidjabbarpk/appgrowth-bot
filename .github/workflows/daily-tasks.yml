@@ -63,7 +63,8 @@ jobs:
           exit $rc
       - name: Save state + run ledger
         if: always()
-        run: bash .github/scripts/commit-state.sh "daily-tasks: state [skip ci]" data/backups data/app-update data/runs data/alerts
+        run: |
+          bash .github/scripts/commit-state.sh "daily-tasks: state [skip ci]" data/backups data/app-update data/runs data/alerts
       - name: Alert on failure
         if: failure()
         env:

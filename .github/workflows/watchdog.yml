@@ -48,7 +48,8 @@ jobs:
           if [ "$SCHED" = "0 20 * * *" ] || [ "$NIGHTLY" = "true" ]; then node src/watchdog.js --nightly; else node src/watchdog.js; fi
       - name: Save run ledger
         if: always()
-        run: bash .github/scripts/commit-state.sh "watchdog: state [skip ci]" data/runs data/alerts
+        run: |
+          bash .github/scripts/commit-state.sh "watchdog: state [skip ci]" data/runs data/alerts
       - name: Alert on failure
         if: failure()
         env:

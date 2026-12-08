@@ -58,7 +58,7 @@ jobs:
             node src/aso/research.js --app "$A" || { echo "research failed for $A"; continue; }
             BR="aso/$A-$MONTH"
             git checkout -q -B "$BR"
-            git add aso/$A/rankings.csv aso/$A/proposed.json aso/$A/report-$MONTH.md
+            git add "aso/$A/rankings.csv" "aso/$A/proposed.json" "aso/$A/report-$MONTH.md"
             git diff --cached --quiet && { echo "no changes for $A"; continue; }
             git commit -q -m "ASO update $A $MONTH"
             git push -q -f origin "$BR"

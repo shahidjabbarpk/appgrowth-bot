@@ -58,10 +58,12 @@ jobs:
           WEEK=$(node -e "import('./src/lib/time.js').then(m=>console.log(m.isoWeek('$WEEK_START')))")
           MODE=$(node -e "import('./src/lib/config.js').then(m=>console.log(m.loadSettings().approval_mode))")
           BRANCH="content/$WEEK${{ inputs.app && format('-{0}', inputs.app) || '' }}"
-          echo "week_start=$WEEK_START" >> "$GITHUB_OUTPUT"
-          echo "week=$WEEK" >> "$GITHUB_OUTPUT"
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          {
+            echo "week_start=$WEEK_START"
+            echo "week=$WEEK"
+            echo "mode=$MODE"
+            echo "branch=$BRANCH"
+          } >> "$GITHUB_OUTPUT"
           if [ "$MODE" = "pr" ] && git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
             echo "Approval branch $BRANCH already exists — nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -76,9 +78,9 @@ jobs:
         env:
           PREVIEW_REF: ${{ steps.meta.outputs.branch }}
         run: |
-          ARGS="--week ${{ steps.meta.outputs.week_start }} --preview /tmp/preview.md"
-          [ -n "${{ inputs.app }}" ] && ARGS="$ARGS --app ${{ inputs.app }}"
-          node src/generate.js $ARGS
+          ARGS=(--week "${{ steps.meta.outputs.week_start }}" --preview /tmp/preview.md)
+          [ -n "${{ inputs.app }}" ] && ARGS+=(--app "${{ inputs.app }}")
+          node src/generate.js "${ARGS[@]}"
           node src/cleanup-images.js
 
       - name: Open approval Pull Request
