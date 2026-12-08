@@ -34,7 +34,7 @@
     "@fontsource/noto-naskh-arabic": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "@fontsource/noto-sans": "^5.3.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "globals": "^17.15.0"
   }
 }
