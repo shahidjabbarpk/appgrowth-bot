@@ -29,6 +29,7 @@ actionlint + gitleaks CI mein chalte hain (laptop par binaries download nahi kiy
 | Do workflows aik hi ledger file likhen to rebase conflict, run ka record ghayab | .github/scripts/commit-state.mjs (naya) | Har workflow apni copy push karta | Temp worktree + latest main par copy; `data/runs` files merge (runs ka union) | alerts: ledger merge; manual concurrent-push test |
 | daily-tasks / aso-publish / weekly ka workflow alert kabhi "theek ho gaya" nahi hota | 3 workflows | Script doosre task naam se record karti, `task-<workflow>` band hi nahi hota | `src/alerts/on-success.js` step | Actions par prove: fail → alert, theek run → ✅ |
 | Weekly report mein aik workflow do naamon se (purane runs mein file path) | src/lib/maintenance.js | Naam se group | `workflow_id` se group | maintenance: group by id |
+| Weekly job ne doosre tasks ki ledger files delete kar dein | scripts/smoke.sh | Smoke aakhir mein `rm -rf data/runs data/alerts …` karta tha; weekly job baad mein data/ commit karta hai | Smoke `data/` ka backup le kar exit par wapas rakhta hai; deleted files git se wapas | Actions: weekly run ke commit mein koi deletion nahi (verified) |
 | Public repo mein reviewers ke naam | src/reviews.js | Issue mein naam | Naam hataye | reviews tests |
 
 Naye tests: `test/alerts.test.js` (alert dedupe 6h, RED 3 din, recovery, ledger + Healthchecks ping, watchdog),
