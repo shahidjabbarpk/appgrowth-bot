@@ -36,5 +36,3 @@ tasks:
   - { id: pinterest, title: "Pinterest pin (haath se)", app: pakjob, every: daily, manual: true }
   - { id: quora, title: "Quora jawab (haath se, max 1-3)", app: pakjob, every: daily, manual: true }
 
-  # TEMP alert proof (2026-12-08) — remove after the test
-  - { id: alert-test-missing, title: "TEST: jaan boojh kar missing kaam (abhi hata diya jayega)", every: daily, due_by: "00:01", start_date: "2026-12-08", workflow: none.yml }

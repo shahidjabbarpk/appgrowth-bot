@@ -59,6 +59,13 @@ jobs:
         run: |
           git checkout -q main 2>/dev/null || true
           bash .github/scripts/commit-state.sh "runs: ${{ github.workflow }} [skip ci]" data/runs data/alerts
+      - name: Close old alert (recovered)
+        if: success()
+        env:
+          TASK: aso-publish
+        run: |
+          node src/alerts/on-success.js
+          bash .github/scripts/commit-state.sh "alerts: aso-publish ok [skip ci]" data/alerts
       - name: Alert on failure
         if: failure()
         env:

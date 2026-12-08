@@ -65,6 +65,13 @@ jobs:
         if: always()
         run: |
           bash .github/scripts/commit-state.sh "daily-tasks: state [skip ci]" data/backups data/app-update data/runs data/alerts
+      - name: Close old alert (recovered)
+        if: success()
+        env:
+          TASK: daily-tasks
+        run: |
+          node src/alerts/on-success.js
+          bash .github/scripts/commit-state.sh "alerts: daily-tasks ok [skip ci]" data/alerts
       - name: Alert on failure
         if: failure()
         env:
