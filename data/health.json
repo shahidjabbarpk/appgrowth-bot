@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T23:33:18.610Z",
+  "checked_at": "2026-12-08T02:53:31.104Z",
   "results": [
     {
       "status": "ok",
@@ -22,15 +22,15 @@
       "name": "Telegram channel (bot is admin)"
     },
     {
-      "status": "fail",
+      "status": "ok",
       "name": "Facebook Page token"
     },
     {
-      "status": "fail",
+      "status": "ok",
       "name": "Instagram Business account"
     },
     {
-      "status": "fail",
+      "status": "ok",
       "name": "Threads token"
     },
     {
@@ -42,7 +42,7 @@
       "name": "Gemini API (free tier)"
     },
     {
-      "status": "fail",
+      "status": "ok",
       "name": "Google Play service account"
     }
   ]
