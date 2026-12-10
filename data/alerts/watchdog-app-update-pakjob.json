@@ -1,0 +1,11 @@
+{
+ "key": "watchdog-app-update-pakjob",
+ "title": "Aaj ye kaam nahi hua: App update announcement check",
+ "first_at": "2026-12-10T08:01:10.151Z",
+ "count": 1,
+ "days": [
+  "2026-12-10"
+ ],
+ "last_sent": "2026-12-10T08:01:10.151Z",
+ "open": true
+}

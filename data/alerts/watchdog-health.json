@@ -1,0 +1,11 @@
+{
+ "key": "watchdog-health",
+ "title": "Aaj ye kaam nahi hua: Health check (tokens + quota)",
+ "first_at": "2026-12-10T08:01:11.077Z",
+ "count": 1,
+ "days": [
+  "2026-12-10"
+ ],
+ "last_sent": "2026-12-10T08:01:11.077Z",
+ "open": true
+}
