@@ -2,10 +2,11 @@
  "key": "weekly-2026-50",
  "title": "Weekly check: 2 masle",
  "first_at": "2026-12-08T06:47:54.630Z",
- "count": 3,
+ "count": 4,
  "days": [
-  "2026-12-08"
+  "2026-12-08",
+  "2026-12-11"
  ],
- "last_sent": "2026-12-08T06:47:54.630Z",
+ "last_sent": "2026-12-11T17:57:25.128Z",
  "open": true
 }
