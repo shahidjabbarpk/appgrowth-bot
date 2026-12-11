@@ -1,0 +1,19 @@
+{
+ "task": "reviews",
+ "date": "2026-12-12",
+ "runs": [
+  {
+   "status": "ok",
+   "counts": {
+    "thanks": 0,
+    "drafts": 0,
+    "posted": 0,
+    "failed": 0
+   },
+   "note": "",
+   "at": "2026-12-11T22:13:29.893Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/48886892593",
+   "dry": false
+  }
+ ]
+}
