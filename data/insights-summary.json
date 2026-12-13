@@ -1,11 +1,21 @@
 {
  "pakjob": {
-  "week_ending": "2026-12-08",
+  "week_ending": "2026-12-13",
   "totals": {
    "facebook": {
-    "posts": 1,
+    "posts": 8,
     "reach": 0,
     "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0
+   },
+   "threads": {
+    "posts": 7,
+    "reach": 0,
+    "views": 14,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -24,6 +34,6 @@
    }
   ],
   "bottom": [],
-  "jobs_posts": 0
+  "jobs_posts": 14
  }
 }
