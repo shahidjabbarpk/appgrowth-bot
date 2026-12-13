@@ -1,0 +1,17 @@
+{
+ "task": "digest-pakjob",
+ "date": "2026-12-13",
+ "runs": [
+  {
+   "status": "ok",
+   "counts": {
+    "jobs": 2,
+    "posted": 2
+   },
+   "note": "telegram:12, facebook:1432335103297019_122116113651554540",
+   "at": "2026-12-13T06:00:46.431Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/49074422617",
+   "dry": false
+  }
+ ]
+}
