@@ -99,7 +99,10 @@
         "content/images/2026-12-14-pakjob-2026-W51-instagram-01-2.jpg",
         "content/images/2026-12-14-pakjob-2026-W51-instagram-01-3.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-15T01:23:16.435Z",
+      "remote_id": "17970366066237352",
+      "url": "https://www.instagram.com/p/Dg81tTil9xw/"
     },
     {
       "id": "pakjob-2026-W51-threads-01",
@@ -122,7 +125,10 @@
       "images": [
         "content/images/2026-12-14-pakjob-2026-W51-threads-01.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-15T01:23:25.625Z",
+      "remote_id": "17930596095200852",
+      "url": "https://www.threads.com/@shahidjabbarpk/post/Dg81vE_jS1K"
     },
     {
       "id": "pakjob-2026-W51-telegram-02",
