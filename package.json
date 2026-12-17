@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "google-play-scraper": "^10.1.4",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "yaml": "^2.6.0"
   },
   "devDependencies": {
