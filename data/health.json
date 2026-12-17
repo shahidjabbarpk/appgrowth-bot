@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T16:41:57.394Z",
+  "checked_at": "2026-12-17T12:22:32.925Z",
   "results": [
     {
       "status": "ok",
@@ -17,9 +17,9 @@
       "detail": "@jobsmarketingBot"
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Telegram private chat (notifications)",
-      "detail": "reachable"
+      "detail": "fetch failed"
     },
     {
       "status": "ok",
@@ -34,7 +34,7 @@
     {
       "status": "ok",
       "name": "Instagram Business account",
-      "detail": "@shahidjabbarpk, quota used 0/100 (24h)"
+      "detail": "@shahidjabbarpk, quota used 1/100 (24h)"
     },
     {
       "status": "ok",
