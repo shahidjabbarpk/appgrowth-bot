@@ -432,7 +432,10 @@
       "images": [
         "content/images/2026-12-17-pakjob-2026-W51-threads-03.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-17T20:29:26.680Z",
+      "remote_id": "18216862291365751",
+      "url": "https://www.threads.com/@shahidjabbarpk/post/DhECd5woD6n"
     },
     {
       "id": "pakjob-2026-W51-telegram-07",
