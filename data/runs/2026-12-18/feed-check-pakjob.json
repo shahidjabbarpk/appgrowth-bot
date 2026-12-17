@@ -1,0 +1,17 @@
+{
+ "task": "feed-check-pakjob",
+ "date": "2026-12-18",
+ "runs": [
+  {
+   "status": "ok",
+   "counts": {
+    "jobs": 100,
+    "blocked_known": 4
+   },
+   "note": "known blocked: ppsc, army, navy, paf",
+   "at": "2026-12-17T21:23:41.651Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/50160915124",
+   "dry": true
+  }
+ ]
+}
