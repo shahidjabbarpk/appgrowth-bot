@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T12:22:32.925Z",
+  "checked_at": "2026-12-18T11:58:35.662Z",
   "results": [
     {
       "status": "ok",
@@ -17,9 +17,9 @@
       "detail": "@jobsmarketingBot"
     },
     {
-      "status": "fail",
+      "status": "ok",
       "name": "Telegram private chat (notifications)",
-      "detail": "fetch failed"
+      "detail": "reachable"
     },
     {
       "status": "ok",
