@@ -460,7 +460,10 @@
       "images": [
         "content/images/2026-12-18-pakjob-2026-W51-telegram-07.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-18T12:29:47.632Z",
+      "remote_id": "37",
+      "url": "https://t.me/pakjobsdailypk/37"
     },
     {
       "id": "pakjob-2026-W51-facebook-05",
@@ -491,7 +494,10 @@
         "content/images/2026-12-18-pakjob-2026-W51-facebook-05-2.jpg",
         "content/images/2026-12-18-pakjob-2026-W51-facebook-05-3.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-18T12:29:54.697Z",
+      "remote_id": "1432335103297019_122118173769554540",
+      "url": "https://www.facebook.com/1432335103297019_122118173769554540"
     },
     {
       "id": "pakjob-2026-W51-instagram-03",
