@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T11:58:35.662Z",
+  "checked_at": "2026-12-19T11:29:15.923Z",
   "results": [
     {
       "status": "ok",
@@ -27,19 +27,19 @@
       "detail": "bot is admin"
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Facebook Page token",
-      "detail": "PakJobs Daily - Govt Jobs Pakistan"
+      "detail": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Instagram Business account",
-      "detail": "@shahidjabbarpk, quota used 1/100 (24h)"
+      "detail": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Threads token",
-      "detail": "@shahidjabbarpk"
+      "detail": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
       "status": "skip",
