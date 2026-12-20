@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T11:29:15.923Z",
+  "checked_at": "2026-12-20T11:38:08.200Z",
   "results": [
     {
       "status": "ok",
@@ -12,9 +12,9 @@
       "detail": "DRY_RUN (nothing is posted), approval_mode=pr"
     },
     {
-      "status": "ok",
+      "status": "fail",
       "name": "Telegram bot",
-      "detail": "@jobsmarketingBot"
+      "detail": "fetch failed"
     },
     {
       "status": "ok",
