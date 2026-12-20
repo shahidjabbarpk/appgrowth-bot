@@ -2,11 +2,12 @@
  "key": "task-publish",
  "title": "Kaam fail: publish",
  "first_at": "2026-12-18T20:27:23.182Z",
- "count": 6,
+ "count": 7,
  "days": [
   "2026-12-18",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
- "last_sent": "2026-12-19T19:43:51.567Z",
+ "last_sent": "2026-12-20T11:57:47.576Z",
  "open": true
 }
