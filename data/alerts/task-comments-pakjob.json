@@ -2,10 +2,11 @@
  "key": "task-comments-pakjob",
  "title": "Kaam fail: comments-pakjob",
  "first_at": "2026-12-19T10:36:13.652Z",
- "count": 1,
+ "count": 2,
  "days": [
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
- "last_sent": "2026-12-19T10:36:13.652Z",
+ "last_sent": "2026-12-20T10:42:16.560Z",
  "open": true
 }
