@@ -1,0 +1,11 @@
+{
+ "key": "task-daily-tasks",
+ "title": "Kaam fail: daily-tasks",
+ "first_at": "2026-12-20T10:42:19.669Z",
+ "count": 1,
+ "days": [
+  "2026-12-20"
+ ],
+ "last_sent": "2026-12-20T10:42:19.669Z",
+ "open": true
+}
