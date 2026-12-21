@@ -2,11 +2,12 @@
  "key": "task-health",
  "title": "Kaam fail: health",
  "first_at": "2026-12-19T11:29:15.924Z",
- "count": 4,
+ "count": 5,
  "days": [
   "2026-12-19",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-21"
  ],
- "last_sent": "2026-12-20T11:38:08.201Z",
+ "last_sent": "2026-12-21T14:14:11.376Z",
  "open": true
 }
