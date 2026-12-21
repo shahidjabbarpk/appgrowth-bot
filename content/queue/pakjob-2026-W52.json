@@ -35,7 +35,10 @@
       "images": [
         "content/images/2026-12-21-pakjob-2026-W52-telegram-01.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-21T22:56:26.943Z",
+      "remote_id": "53",
+      "url": "https://t.me/pakjobsdailypk/53"
     },
     {
       "id": "pakjob-2026-W52-facebook-01",
@@ -62,7 +65,10 @@
       "images": [
         "content/images/2026-12-21-pakjob-2026-W52-facebook-01.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-21T22:56:31.120Z",
+      "remote_id": "1432335103297019_122119507425554540",
+      "url": "https://www.facebook.com/1432335103297019_122119507425554540"
     },
     {
       "id": "pakjob-2026-W52-instagram-01",
@@ -89,7 +95,10 @@
       "images": [
         "content/images/2026-12-21-pakjob-2026-W52-instagram-01.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-21T22:56:44.450Z",
+      "remote_id": "17871103197679784",
+      "url": "https://www.instagram.com/p/DhOmgVqjQIj/"
     },
     {
       "id": "pakjob-2026-W52-telegram-02",

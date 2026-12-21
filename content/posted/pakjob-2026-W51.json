@@ -743,7 +743,7 @@
       "images": [
         "content/images/2026-12-20-pakjob-2026-W51-instagram-04.jpg"
       ],
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 2,
       "last_error": "instagram: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     }
