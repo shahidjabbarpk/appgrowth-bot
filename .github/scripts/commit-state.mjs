@@ -34,7 +34,8 @@ for (let n = 1; n <= 5; n++) {
         writeFileSync(dst, JSON.stringify(mergeLedger(JSON.parse(readFileSync(dst, 'utf8')), JSON.parse(buf.toString('utf8'))), null, 1) + '\n');
       } else writeFileSync(dst, buf);
     }
-    git(['-C', wt, 'add', '-A', '--', ...Object.keys(ours)]);
+    // Fresh worktree = only our changes. Naming paths fails when a file we deleted is already gone on main.
+    git(['-C', wt, 'add', '-A']);
     if (!git(['-C', wt, 'diff', '--cached', '--name-only']).trim()) { console.log('state: already up to date'); process.exit(0); }
     git(['-C', wt, '-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit', '-q', '-m', msg]);
     git(['-C', wt, 'push', '-q', 'origin', 'HEAD:main']);
