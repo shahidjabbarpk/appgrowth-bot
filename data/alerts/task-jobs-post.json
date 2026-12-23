@@ -2,7 +2,7 @@
  "key": "task-jobs-post",
  "title": "Kaam adhoora: jobs-post",
  "first_at": "2026-12-18T21:14:30.166Z",
- "count": 24,
+ "count": 25,
  "days": [
   "2026-12-19",
   "2026-12-20",
@@ -10,6 +10,6 @@
   "2026-12-22",
   "2026-12-23"
  ],
- "last_sent": "2026-12-23T08:55:18.973Z",
+ "last_sent": "2026-12-23T17:59:59.969Z",
  "open": true
 }
