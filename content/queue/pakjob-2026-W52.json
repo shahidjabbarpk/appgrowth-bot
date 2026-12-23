@@ -207,7 +207,7 @@
       "images": [
         "content/images/2026-12-22-pakjob-2026-W52-threads-01.jpg"
       ],
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 2,
       "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
@@ -295,7 +295,10 @@
         "content/images/2026-12-23-pakjob-2026-W52-instagram-02-2.jpg",
         "content/images/2026-12-23-pakjob-2026-W52-instagram-02-3.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-23T21:14:35.667Z",
+      "remote_id": "18125908147979645",
+      "url": "https://www.instagram.com/p/DhTkagij9Ci/"
     },
     {
       "id": "pakjob-2026-W52-threads-02",
@@ -318,7 +321,9 @@
       "images": [
         "content/images/2026-12-23-pakjob-2026-W52-threads-02.jpg"
       ],
-      "status": "scheduled"
+      "status": "scheduled",
+      "attempts": 1,
+      "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
       "id": "pakjob-2026-W52-telegram-05",
