@@ -2,10 +2,11 @@
  "key": "watchdog-publish",
  "title": "Ye kaam fail hai: Scheduled posts (TG/FB/IG/Threads)",
  "first_at": "2026-12-23T17:45:33.631Z",
- "count": 1,
+ "count": 2,
  "days": [
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
- "last_sent": "2026-12-23T17:45:33.631Z",
+ "last_sent": "2026-12-24T17:34:35.304Z",
  "open": true
 }
