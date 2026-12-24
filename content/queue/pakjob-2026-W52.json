@@ -321,7 +321,7 @@
       "images": [
         "content/images/2026-12-23-pakjob-2026-W52-threads-02.jpg"
       ],
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 2,
       "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
@@ -437,7 +437,9 @@
       "images": [
         "content/images/2026-12-24-pakjob-2026-W52-threads-03.jpg"
       ],
-      "status": "scheduled"
+      "status": "scheduled",
+      "attempts": 1,
+      "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
       "id": "pakjob-2026-W52-telegram-07",
