@@ -2,11 +2,12 @@
  "key": "watchdog-digest-pakjob",
  "title": "Aaj ye kaam nahi hua: Aaj ki nayi naukriyan (city-wise digest)",
  "first_at": "2026-12-23T17:45:33.211Z",
- "count": 2,
+ "count": 3,
  "days": [
   "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
- "last_sent": "2026-12-24T17:34:34.830Z",
+ "last_sent": "2026-12-25T17:30:41.359Z",
  "open": true
 }
