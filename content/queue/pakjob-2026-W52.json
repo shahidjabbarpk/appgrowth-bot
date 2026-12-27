@@ -629,7 +629,7 @@
       "images": [
         "content/images/2026-12-26-pakjob-2026-W52-threads-04.jpg"
       ],
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 2,
       "last_error": "image not public yet (merge/push first): https://raw.githubusercontent.com/shahidjabbarpk/appgrowth-bot/main/content/images/2026-12-26-pakjob-2026-W52-threads-04.jpg"
     },
@@ -711,7 +711,10 @@
       "images": [
         "content/images/2026-12-27-pakjob-2026-W52-instagram-04.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-27T20:33:22.079Z",
+      "remote_id": "18107179064543870",
+      "url": "https://www.instagram.com/p/Dhdy4IfmrIa/"
     },
     {
       "id": "pakjob-2026-W52-threads-05",
@@ -736,7 +739,9 @@
       "images": [
         "content/images/2026-12-27-pakjob-2026-W52-threads-05.jpg"
       ],
-      "status": "scheduled"
+      "status": "scheduled",
+      "attempts": 1,
+      "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     }
   ]
 }
