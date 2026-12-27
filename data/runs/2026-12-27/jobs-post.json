@@ -29,6 +29,14 @@
    "at": "2026-12-27T17:26:51.923Z",
    "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/52144916303",
    "dry": false
+  },
+  {
+   "status": "failed",
+   "counts": {},
+   "note": "Fail if a post failed",
+   "at": "2026-12-27T17:26:55.311Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/52144916303",
+   "dry": false
   }
  ]
 }
