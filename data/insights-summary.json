@@ -1,21 +1,11 @@
 {
  "pakjob": {
-  "week_ending": "2026-12-13",
+  "week_ending": "2026-12-27",
   "totals": {
    "facebook": {
-    "posts": 8,
+    "posts": 12,
     "reach": 0,
     "views": 0,
-    "likes": 0,
-    "comments": 0,
-    "shares": 0,
-    "saves": 0,
-    "clicks": 0
-   },
-   "threads": {
-    "posts": 7,
-    "reach": 0,
-    "views": 14,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -30,10 +20,51 @@
     "template": "phone",
     "language": "ur",
     "score": 0,
-    "caption": "کیا آپ PPSC یا FPSC کے ٹیسٹ کی تیاری کر رہے ہیں؟\nPakJobs Daily میں موجود Exam Ce"
+    "caption": "کیا آپ سرکاری ٹیسٹ کی تیاری کر رہے ہیں؟\n\nPakJobs Daily کے Exam Center میں آپ کو "
+   },
+   {
+    "platform": "facebook",
+    "type": "problem_solution",
+    "template": "split",
+    "language": "en",
+    "score": 0,
+    "caption": "It is easy to miss a job application deadline when managing multiple tests and d"
+   },
+   {
+    "platform": "facebook",
+    "type": "how_to",
+    "template": "tip",
+    "language": "ur",
+    "score": 0,
+    "caption": "کیا آپ صرف اپنے شہر میں ملازمت تلاش کرنا چاہتے ہیں؟\n\n1. ایپ کھولیں اور فلٹر سیکش"
    }
   ],
-  "bottom": [],
-  "jobs_posts": 14
+  "bottom": [
+   {
+    "platform": "facebook",
+    "type": "question",
+    "template": "question",
+    "language": "en",
+    "score": 0,
+    "caption": "Preparing for general knowledge and subject tests can be challenging.\n\nWhich sub"
+   },
+   {
+    "platform": "facebook",
+    "type": "occasion",
+    "template": "occasion",
+    "language": "ur",
+    "score": 0,
+    "caption": "یومِ قائد اعظم کے موقع پر خراجِ عقیدت۔\n\nقائد اعظم محمد علی جناح کا پیغام تھا: کا"
+   },
+   {
+    "platform": "facebook",
+    "type": "carousel",
+    "template": "carousel",
+    "language": "en",
+    "score": 0,
+    "caption": "Need a clean, professional CV on your phone?\n\nPakJobs Daily includes an easy-to-"
+   }
+  ],
+  "jobs_posts": 6
  }
 }
