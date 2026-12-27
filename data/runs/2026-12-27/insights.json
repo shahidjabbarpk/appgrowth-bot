@@ -1,0 +1,17 @@
+{
+ "task": "insights",
+ "date": "2026-12-27",
+ "runs": [
+  {
+   "status": "partial",
+   "counts": {
+    "posts": 12,
+    "errors": 3
+   },
+   "note": "",
+   "at": "2026-12-27T10:50:42.833Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/52097422722",
+   "dry": false
+  }
+ ]
+}
