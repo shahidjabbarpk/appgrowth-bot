@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T12:40:43.182Z",
+  "checked_at": "2026-12-28T15:35:04.063Z",
   "results": [
     {
       "status": "ok",
@@ -34,7 +34,7 @@
     {
       "status": "ok",
       "name": "Instagram Business account",
-      "detail": "@shahidjabbarpk, quota used 1/100 (24h)"
+      "detail": "@shahidjabbarpk, quota used 2/100 (24h)"
     },
     {
       "status": "fail",
