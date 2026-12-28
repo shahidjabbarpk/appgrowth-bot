@@ -1,0 +1,681 @@
+{
+  "app": "pakjob",
+  "week": "2027-W01",
+  "week_start": "2027-01-04",
+  "generated_at": "2026-12-28T13:53:58.724Z",
+  "source": "gemini",
+  "plan": {
+    "facebook": 7,
+    "instagram": 4,
+    "threads": 5,
+    "telegram": 10
+  },
+  "posts": [
+    {
+      "id": "pakjob-2027-W01-telegram-01",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "update",
+      "language": "ur",
+      "scheduled_at": "2027-01-04T09:00:00+03:00",
+      "caption": "PakJobs Daily کو اپ ڈیٹ رکھیں۔ ہم ایپ میں بہتری اور نئی جاب الرٹس مسلسل شامل کرتے رہتے ہیں تاکہ آپ کو بروقت معلوماتی الرٹس ملتی رہیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PakJobsDaily"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "update",
+      "image_text": "ایپ اپ ڈیٹ",
+      "image_sub": "تازہ ترین معلوماتی الرٹس",
+      "screenshots": [
+        "ur/02-home-latest.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-04-pakjob-2027-W01-telegram-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-01",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-04T13:00:00+03:00",
+      "caption": "سرکاری نوکریوں کی معلومات کے لیے الگ الگ ویب سائٹس چیک کرنے کی ضرورت نہیں۔ PakJobs Daily میں FPSC، PPSC، NJP اور دیگر سرکاری اداروں کے جاب الرٹس ایک ہی جگہ ملتے ہیں۔ اپنی پسند کی جاب دیکھ کر آسانی سے اپلائی کریں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "سرکاری جاب الرٹس",
+      "image_sub": "تمام سرکاری اعلانات ایک جگہ",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-04-pakjob-2027-W01-facebook-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-02",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2027-01-04T13:00:00+03:00",
+      "caption": "Looking for private job opportunities in major cities? PakJobs Daily listings include private jobs reviewed by our team before publishing. Check out the latest listings directly in the app.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Private Jobs in Major Cities",
+      "image_sub": "Reviewed job listings",
+      "screenshots": [
+        "en/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-04-pakjob-2027-W01-telegram-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-instagram-01",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "carousel",
+      "language": "ur",
+      "scheduled_at": "2027-01-04T19:00:00+03:00",
+      "caption": "اپلائی کرنے کی آخری تاریخ بھول جانا ایک عام مسئلہ ہے۔ PakJobs Daily میں آخری تاریخ سے 3 دن اور 1 دن پہلے یاد دہانی ملتی ہے۔\n\n1. اپنی پسندیدہ جاب سیو کریں۔\n2. آخری تاریخ سے پہلے الرٹ پائیں۔\n3. بروقت اپلائی کریں۔\n\nلنک بائیو میں موجود ہے۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "carousel",
+      "image_text": "آخری تاریخ یاد رکھیں",
+      "image_sub": "بروقت الرٹس حاصل کریں",
+      "screenshots": [
+        "ur/01-home.jpg",
+        "ur/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-04-pakjob-2027-W01-instagram-01-1.jpg",
+        "content/images/2027-01-04-pakjob-2027-W01-instagram-01-2.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-threads-01",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2027-01-04T21:00:00+03:00",
+      "caption": "اپنے شہر میں نوکری کیسے تلاش کریں؟ PakJobs Daily ایپ میں سٹی اور کیٹیگری فلٹر کا استعمال کریں اور صرف اپنے شہر کی جابز دیکھیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "سٹی فلٹر کا استعمال",
+      "image_sub": "اپنے شہر کی جابز دیکھیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2027-01-04-pakjob-2027-W01-threads-01.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-03",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-05T09:00:00+03:00",
+      "caption": "رول نمبر سلپ، رزلٹ اور میرٹ لسٹ کے لیے اب پریشان ہونے کی ضرورت نہیں۔ PakJobs Daily میں تمام آفیشل پیجز کے لنکس ایک ہی جگہ فراہم کیے جاتے ہیں۔",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "رزلٹس اور میرٹ لسٹس",
+      "image_sub": "آفیشل لنکس تک آسان رسائی",
+      "screenshots": [
+        "ur/05-results.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-05-pakjob-2027-W01-telegram-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-02",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "problem_solution",
+      "language": "en",
+      "scheduled_at": "2027-01-05T13:00:00+03:00",
+      "caption": "Missing application deadlines because of busy schedules? PakJobs Daily helps you save jobs and sends notification reminders 3 days and 1 day before the closing date. Stay organized and apply on time.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#JobsInPakistan"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "Never Miss a Deadline",
+      "image_sub": "Get reminders 3 days and 1 day before",
+      "screenshots": [
+        "en/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-05-pakjob-2027-W01-facebook-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-threads-02",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2027-01-05T21:00:00+03:00",
+      "caption": "Preparing for competitive tests? The Exam Center in PakJobs Daily offers timed mock tests, subject-wise MCQs, and official past papers to practice at your own pace.",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "Exam Preparation Made Simple",
+      "image_sub": "Mock tests & official past papers",
+      "screenshots": [
+        "en/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-05-pakjob-2027-W01-threads-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-04",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "how_to",
+      "language": "en",
+      "scheduled_at": "2027-01-06T09:00:00+03:00",
+      "caption": "How to get instant alerts for official job posts:\nEnable notifications in PakJobs Daily to receive updates whenever official sources like NJP, PPSC, or FPSC publish new listings.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "Instant Job Notifications",
+      "image_sub": "Stay updated automatically",
+      "screenshots": [
+        "en/02-home-latest.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-06-pakjob-2027-W01-telegram-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-03",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2027-01-06T13:00:00+03:00",
+      "caption": "ٹیسٹ کی تیاری کا آسان طریقہ:\n1. PakJobs Daily کا Exam Center کھولیں۔\n2. سبجیکٹ وائز MCQs اور پاسٹ پیپرز سے مشق کریں۔\n3. ٹائمڈ موک ٹیسٹ دے کر اپنی تیاری چیک کریں۔",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "ٹیسٹ کی تیاری",
+      "image_sub": "پاسٹ پیپرز اور موک ٹیسٹس",
+      "screenshots": [
+        "ur/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-06-pakjob-2027-W01-facebook-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-05",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "problem_solution",
+      "language": "ur",
+      "scheduled_at": "2027-01-06T13:00:00+03:00",
+      "caption": "سی وی بنانا اکثر مشکل لگتا ہے؟ PakJobs Daily میں موجود CV maker کی مدد سے آپ تصویر کے ساتھ پیشہ ورانہ سی وی بنا سکتے ہیں اور PDF فائل اپنے فون پر ڈاؤن لوڈ کر سکتے ہیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "سی وی میکر",
+      "image_sub": "آسانی سے PDF سی وی بنائیں",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-06-pakjob-2027-W01-telegram-05.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-instagram-02",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2027-01-06T19:00:00+03:00",
+      "caption": "Need a professional CV quickly? PakJobs Daily features a built-in CV maker with photo support. Create your resume easily and download it as a PDF straight to your phone. Your data stays safely on your device.\n\nLink in bio to download the app.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "Build Your CV Easily",
+      "image_sub": "PDF download straight to your phone",
+      "screenshots": [
+        "en/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-06-pakjob-2027-W01-instagram-02.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-06",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-07T09:00:00+03:00",
+      "caption": "پاک فوج، پاک بحریہ، PPSC، FPSC اور KPPSC کی تمام آفیشل جاب الرٹس PakJobs Daily ایپ میں دستیاب ہیں۔ ابھی انسٹال کریں اور متعلقہ جابز دیکھیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC",
+        "#KPPSC"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "سرکاری جاب الرٹس",
+      "image_sub": "آفیشل ذرائع سے معلومات",
+      "screenshots": [
+        "ur/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-07-pakjob-2027-W01-telegram-06.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-04",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2027-01-07T13:00:00+03:00",
+      "caption": "Keep track of official test results, merit lists, interview calls, and roll number slips. PakJobs Daily connects you directly to official department pages so you can check updates reliably.",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Official Results & Slips",
+      "image_sub": "Direct links to official pages",
+      "screenshots": [
+        "en/05-results.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-07-pakjob-2027-W01-facebook-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-threads-03",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-07T21:00:00+03:00",
+      "caption": "پاک جابز ڈیلی میں انگلش اور اردو دونوں زبانوں کا انتخاب موجود ہے۔ آپ اپنی پسند کی زبان میں جاب الرٹس اور نوٹیفیکیشنز حاصل کر سکتے ہیں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PakJobsDaily"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "اردو اور انگلش زبان",
+      "image_sub": "اپنی پسند کی زبان منتخب کریں",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-07-pakjob-2027-W01-threads-03.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-07",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "how_to",
+      "language": "ur",
+      "scheduled_at": "2027-01-08T09:00:00+03:00",
+      "caption": "جاب الرٹس محفوظ کرنے کا طریقہ:\n1. پسندیدہ جاب پر جائیں۔\n2. سیو بٹن پر کلک کریں۔\n3. آخری تاریخ سے 3 دن اور 1 دن پہلے ریمائنڈر حاصل کریں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "tip",
+      "image_text": "جاب سیو کریں",
+      "image_sub": "ریمائنڈرز حاصل کریں",
+      "screenshots": [
+        "ur/04-job-detail.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-08-pakjob-2027-W01-telegram-07.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-05",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-08T13:00:00+03:00",
+      "caption": "کیا آپ مختلف شہروں میں پرائیویٹ جابز تلاش کر رہے ہیں؟ PakJobs Daily میں پرائیویٹ ملازمتوں کے اتخابات بھی شامل ہیں جنہیں ہماری ٹیم چیک کرنے کے بعد شائع کرتی ہے۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "پرائیویٹ جاب الرٹس",
+      "image_sub": "ریویو شدہ جاب اشتہارات",
+      "screenshots": [
+        "ur/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-08-pakjob-2027-W01-facebook-05.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-08",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "update",
+      "language": "en",
+      "scheduled_at": "2027-01-08T13:00:00+03:00",
+      "caption": "Keep your PakJobs Daily app updated to ensure smooth performance and to get the latest job alerts and exam preparation resources.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PakJobsDaily"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "update",
+      "image_text": "App Update Available",
+      "image_sub": "Keep your app updated for best results",
+      "screenshots": [
+        "en/02-home-latest.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-08-pakjob-2027-W01-telegram-08.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-instagram-03",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "carousel",
+      "language": "en",
+      "scheduled_at": "2027-01-08T19:00:00+03:00",
+      "caption": "Discover how PakJobs Daily makes job hunting easier for job seekers across Pakistan:\n\n1. Official Govt Job Alerts (PPSC, FPSC, NJP)\n2. Exam Center with Mock Tests & Past Papers\n3. CV Maker with PDF Download\n4. Last-date Reminders\n\nLink in bio to check it out!",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC",
+        "#JobsInPakistan"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "carousel",
+      "image_text": "All-in-One Job Companion",
+      "image_sub": "Features to support your career",
+      "screenshots": [
+        "en/01-home.jpg",
+        "en/03-all-jobs.jpg",
+        "en/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-08-pakjob-2027-W01-instagram-03-1.jpg",
+        "content/images/2027-01-08-pakjob-2027-W01-instagram-03-2.jpg",
+        "content/images/2027-01-08-pakjob-2027-W01-instagram-03-3.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-threads-04",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "problem_solution",
+      "language": "en",
+      "scheduled_at": "2027-01-08T21:00:00+03:00",
+      "caption": "Tired of checking multiple websites for PPSC and FPSC past papers? PakJobs Daily aggregates subject-wise MCQs and official past papers in one Exam Center.",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "split",
+      "image_text": "Subject MCQs & Past Papers",
+      "image_sub": "Prepare efficiently in one app",
+      "screenshots": [
+        "en/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-08-pakjob-2027-W01-threads-04.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-09",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "en",
+      "scheduled_at": "2027-01-09T09:00:00+03:00",
+      "caption": "Filter jobs by city and category to quickly find opportunities relevant to your location and qualification. PakJobs Daily keeps your job search clear and focused.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#GovtJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "hero",
+      "image_text": "Filter Jobs Easily",
+      "image_sub": "By city and category",
+      "screenshots": [
+        "en/03-all-jobs.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-09-pakjob-2027-W01-telegram-09.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-06",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "update",
+      "language": "en",
+      "scheduled_at": "2027-01-09T13:00:00+03:00",
+      "caption": "Keep your PakJobs Daily app updated to receive the newest listings from official job portals, test results links, and past paper updates without missing a beat.",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PakJobsDaily"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "update",
+      "image_text": "Stay Updated",
+      "image_sub": "Get the latest improvements and job alerts",
+      "screenshots": [
+        "en/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-09-pakjob-2027-W01-facebook-06.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-threads-05",
+      "app": "pakjob",
+      "platform": "threads",
+      "type": "question",
+      "language": "ur",
+      "scheduled_at": "2027-01-09T21:00:00+03:00",
+      "caption": "کیا آپ نے PakJobs Daily کا Exam Center استعمال کیا ہے؟ موک ٹیسٹ اور پاسٹ پیپرز آپ کی ٹیسٹ کی تیاری میں کتنے مددگار ثابت ہو رہے ہیں؟",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "ٹیسٹ کی تیاری",
+      "image_sub": "اپنی رائے کا اظہار کریں",
+      "screenshots": [],
+      "images": [
+        "content/images/2027-01-09-pakjob-2027-W01-threads-05.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-telegram-10",
+      "app": "pakjob",
+      "platform": "telegram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-10T09:00:00+03:00",
+      "caption": "اپنے فون پر آسان سی وی میکر کے ذریعے تصویر والی PDF سی وی بنائیں اور ڈاؤن لوڈ کریں۔ تمام ڈیٹا آپ کے فون پر ہی محفوظ رہتا ہے۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#JobsInPakistan",
+        "#Naukri"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "پی ڈی ایف سی وی میکر",
+      "image_sub": "ڈیٹا آپ کے فون پر محفوظ رہتا ہے",
+      "screenshots": [
+        "ur/01-home.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-10-pakjob-2027-W01-telegram-10.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-facebook-07",
+      "app": "pakjob",
+      "platform": "facebook",
+      "type": "question",
+      "language": "ur",
+      "scheduled_at": "2027-01-10T13:00:00+03:00",
+      "caption": "آپ سرکاری نوکریوں کی تیاری کے لیے زیادہ تر کس محکمے کے ٹیسٹ کی تیاری کر رہے ہیں؟ FPSC، PPSC یا دیگر؟ کمنٹس میں بتائیں۔",
+      "hashtags": [
+        "#PPSC",
+        "#FPSC",
+        "#GovtJobs",
+        "#PakistanJobs"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "question",
+      "image_text": "سرکاری ٹیسٹ کی تیاری",
+      "image_sub": "کمنٹس میں اپنی رائے دیں",
+      "screenshots": [],
+      "images": [
+        "content/images/2027-01-10-pakjob-2027-W01-facebook-07.jpg"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "pakjob-2027-W01-instagram-04",
+      "app": "pakjob",
+      "platform": "instagram",
+      "type": "feature",
+      "language": "ur",
+      "scheduled_at": "2027-01-10T19:00:00+03:00",
+      "caption": "PakJobs Daily میں پاسٹ پیپرز، سبجیکٹ وائز MCQs اور ٹائمڈ موک ٹیسٹس کا Exam Center موجود ہے تاکہ آپ سرکاری امتحانات کی بہترین تیاری کر سکیں۔\n\nتفصیلات دیکھنے کے لیے بائیو میں موجود لنک پر کلک کریں۔",
+      "hashtags": [
+        "#PakistanJobs",
+        "#GovtJobs",
+        "#PPSC",
+        "#FPSC",
+        "#JobsInPakistan"
+      ],
+      "link": "https://play.google.com/store/apps/details?id=com.pakjobs.daily.mza&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dappgrowth",
+      "image_template": "phone",
+      "image_text": "ایگزام سینٹر",
+      "image_sub": "ٹیسٹ کی مکمل تیاری",
+      "screenshots": [
+        "ur/06-mock-tests.jpg"
+      ],
+      "images": [
+        "content/images/2027-01-10-pakjob-2027-W01-instagram-04.jpg"
+      ],
+      "status": "scheduled"
+    }
+  ]
+}
