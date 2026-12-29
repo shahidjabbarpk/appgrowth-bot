@@ -1,0 +1,11 @@
+{
+ "key": "watchdog-app-update-pakjob",
+ "title": "Ye kaam fail hai: App update announcement check",
+ "first_at": "2026-12-29T18:34:08.079Z",
+ "count": 1,
+ "days": [
+  "2026-12-29"
+ ],
+ "last_sent": "2026-12-29T18:34:08.079Z",
+ "open": true
+}

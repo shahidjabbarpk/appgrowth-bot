@@ -2,7 +2,7 @@
  "key": "watchdog-jobs-post",
  "title": "Ye kaam fail hai: Nayi jobs + last date posts (TG/FB/Threads)",
  "first_at": "2026-12-19T15:42:37.888Z",
- "count": 9,
+ "count": 10,
  "days": [
   "2026-12-19",
   "2026-12-20",
@@ -12,8 +12,9 @@
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
-  "2026-12-27"
+  "2026-12-27",
+  "2026-12-29"
  ],
- "last_sent": "2026-12-27T17:17:07.298Z",
+ "last_sent": "2026-12-29T18:34:07.623Z",
  "open": true
 }
