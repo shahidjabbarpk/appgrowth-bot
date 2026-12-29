@@ -739,7 +739,7 @@
       "images": [
         "content/images/2026-12-27-pakjob-2026-W52-threads-05.jpg"
       ],
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 2,
       "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     }
