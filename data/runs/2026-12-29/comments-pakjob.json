@@ -1,0 +1,16 @@
+{
+ "task": "comments-pakjob",
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "status": "ok",
+   "counts": {
+    "comments": 1
+   },
+   "note": "permission nahi: Facebook (pages_read_user_content)",
+   "at": "2026-12-29T13:25:56.631Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/52530318925",
+   "dry": false
+  }
+ ]
+}
