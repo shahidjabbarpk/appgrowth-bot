@@ -351,7 +351,7 @@
         "content/images/2026-12-30-pakjob-2026-W53-threads-02.jpg"
       ],
       "status": "scheduled",
-      "attempts": 1,
+      "attempts": 2,
       "last_error": "threads: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
     },
     {
@@ -378,7 +378,10 @@
       "images": [
         "content/images/2026-12-31-pakjob-2026-W53-telegram-06.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-31T14:18:26.463Z",
+      "remote_id": "99",
+      "url": "https://t.me/pakjobsdailypk/99"
     },
     {
       "id": "pakjob-2026-W53-facebook-04",
@@ -409,7 +412,10 @@
         "content/images/2026-12-31-pakjob-2026-W53-facebook-04-2.jpg",
         "content/images/2026-12-31-pakjob-2026-W53-facebook-04-3.jpg"
       ],
-      "status": "scheduled"
+      "status": "posted",
+      "posted_at": "2026-12-31T14:18:32.267Z",
+      "remote_id": "1432335103297019_122122450725554540",
+      "url": "https://www.facebook.com/1432335103297019_122122450725554540"
     },
     {
       "id": "pakjob-2026-W53-threads-03",
