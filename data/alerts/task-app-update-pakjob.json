@@ -2,13 +2,14 @@
  "key": "task-app-update-pakjob",
  "title": "Kaam fail: app-update-pakjob",
  "first_at": "2026-12-28T14:01:59.700Z",
- "count": 4,
+ "count": 5,
  "days": [
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
- "last_sent": "2026-12-31T12:57:06.925Z",
+ "last_sent": "2027-01-01T13:29:57.315Z",
  "open": true
 }
