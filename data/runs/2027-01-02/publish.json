@@ -13,6 +13,18 @@
    "at": "2027-01-01T22:07:00.270Z",
    "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/53206848346",
    "dry": true
+  },
+  {
+   "status": "partial",
+   "counts": {
+    "posted": 0,
+    "failed": 0,
+    "missed": 5
+   },
+   "note": "",
+   "at": "2027-01-02T13:28:51.826Z",
+   "run": "https://github.com/shahidjabbarpk/appgrowth-bot/actions/runs/53303925892",
+   "dry": true
   }
  ]
 }
